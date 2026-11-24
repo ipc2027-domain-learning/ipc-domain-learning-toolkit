@@ -1,0 +1,14 @@
+Bootstrap: docker
+From: debian:bookworm-slim
+
+%files
+    examples/null-entry/run.sh /opt/entry/run.sh
+
+%labels
+    Name null
+    Authors IPC 2027 Domain Learning Track organizers
+    Description Null entry for the partial sub-track: outputs a copy of the domain shell.
+    License MIT
+
+%runscript
+    exec /opt/entry/run.sh "$@"

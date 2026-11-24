@@ -102,6 +102,50 @@ for v in check_domain(Path("out/domain.pddl"), Path("input/domain.pddl")):
     print(v.code, v.message)
 ```
 
+## Packaging and testing your entry
+
+_Provisional: these steps will be replaced by `ipc-dlt build` and `ipc-dlt run`._
+
+`examples/null-entry/` is a complete entry for every sub-track that outputs a copy of the shell. Start from it. These steps need [Apptainer](https://apptainer.org/) 1.x and are run from the toolkit's root.
+
+Build an image from a recipe:
+
+```
+apptainer build null.partial.sif examples/null-entry/Apptainer.null.partial
+```
+
+Make an input directory. A practice dataset plus a `run.json` is one (see "What your entry receives" above; Online also needs `action_budget` and `simulator_url`):
+
+```
+mkdir -p try/out
+cp -r practice/bundles/blocksworld/partial try/in
+cat > try/in/run.json <<'JSON'
+{
+  "format_version": 1,
+  "wall_clock_seconds": 3600,
+  "memory_mib": 8192,
+  "cores": 4,
+  "sigterm_grace_seconds": 30,
+  "output_quota_mib": 100,
+  "log_cap_mib": 10
+}
+JSON
+ipc-dlt check-input try/in
+```
+
+Run it the way the competition will: a fresh container, the input read-only and no network (the fixed-trace sub-tracks have none):
+
+```
+cd try
+apptainer run --containall --net --network none --bind in:/in:ro,out:/out ../null.partial.sif /in /out
+```
+
+Check the model it wrote:
+
+```
+ipc-dlt check-domain out/domain.pddl in/domain.pddl
+```
+
 ## For organizers
 
 ```
