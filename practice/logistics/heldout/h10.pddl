@@ -1,0 +1,6 @@
+(define (problem logistics-h10)
+  (:domain logistics)
+  (:objects x1 x2 - package)
+  (:init (airport l1) (airport l3) (in-city l1 c1) (in-city l2 c1) (in-city l3 c2) (in-city l4 c2) (at-truck t1 l1) (at-truck t2 l4) (at-plane plane1 l1) (in-truck x1 t1) (at x2 l3) (at p2 l4))
+  (:goal (and (at x1 l3) (at x2 l2) (at p2 l1)))
+)

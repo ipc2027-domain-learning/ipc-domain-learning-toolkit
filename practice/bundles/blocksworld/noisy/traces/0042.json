@@ -1,0 +1,746 @@
+{
+  "format_version": 1,
+  "problem": "p04",
+  "states": [
+    {
+      "true": [
+        "(clear b1)",
+        "(clear b3)",
+        "(clear b6)",
+        "(handempty)",
+        "(holding b6)",
+        "(on b3 b2)",
+        "(on b5 b4)",
+        "(on b6 b5)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b4)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b1)",
+        "(clear b2)",
+        "(clear b6)",
+        "(holding b3)",
+        "(on b5 b4)",
+        "(on b6 b5)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b3)",
+        "(ontable b4)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b2)",
+        "(clear b3)",
+        "(clear b6)",
+        "(handempty)",
+        "(on b3 b1)",
+        "(on b5 b1)",
+        "(on b5 b4)",
+        "(on b6 b5)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b4)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b3)",
+        "(clear b4)",
+        "(clear b6)",
+        "(holding b2)",
+        "(on b3 b1)",
+        "(on b5 b4)",
+        "(on b6 b5)",
+        "(ontable b1)",
+        "(ontable b4)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b2)",
+        "(clear b3)",
+        "(clear b6)",
+        "(handempty)",
+        "(holding b3)",
+        "(on b3 b1)",
+        "(on b5 b4)",
+        "(on b6 b5)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b4)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b3)",
+        "(clear b6)",
+        "(holding b2)",
+        "(on b3 b1)",
+        "(on b5 b4)",
+        "(on b5 b5)",
+        "(on b6 b5)",
+        "(ontable b1)",
+        "(ontable b4)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b2)",
+        "(clear b3)",
+        "(clear b6)",
+        "(handempty)",
+        "(holding b3)",
+        "(on b3 b1)",
+        "(on b5 b4)",
+        "(on b6 b5)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b4)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b2)",
+        "(clear b3)",
+        "(clear b5)",
+        "(on b3 b1)",
+        "(on b5 b4)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b4)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b3)",
+        "(clear b5)",
+        "(clear b6)",
+        "(handempty)",
+        "(on b3 b1)",
+        "(on b5 b4)",
+        "(on b6 b1)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b4)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b3)",
+        "(clear b4)",
+        "(clear b6)",
+        "(holding b5)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b4)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b4)",
+        "(clear b5)",
+        "(clear b6)",
+        "(handempty)",
+        "(holding b2)",
+        "(on b3 b1)",
+        "(on b5 b3)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b4)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b5)",
+        "(holding b4)",
+        "(on b3 b1)",
+        "(on b5 b3)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b1)",
+        "(clear b4)",
+        "(clear b5)",
+        "(handempty)",
+        "(on b3 b1)",
+        "(on b4 b6)",
+        "(on b5 b3)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b3)",
+        "(clear b4)",
+        "(holding b5)",
+        "(on b1 b5)",
+        "(on b3 b1)",
+        "(on b4 b6)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b2)",
+        "(clear b3)",
+        "(clear b5)",
+        "(handempty)",
+        "(on b3 b1)",
+        "(on b4 b6)",
+        "(on b5 b4)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b3)",
+        "(clear b4)",
+        "(holding b2)",
+        "(holding b5)",
+        "(on b3 b1)",
+        "(on b4 b6)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b3)",
+        "(clear b4)",
+        "(clear b5)",
+        "(handempty)",
+        "(on b3 b1)",
+        "(on b4 b6)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b4)",
+        "(ontable b5)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b3)",
+        "(clear b4)",
+        "(holding b5)",
+        "(on b3 b1)",
+        "(on b4 b6)",
+        "(on b5 b2)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b3)",
+        "(clear b4)",
+        "(clear b5)",
+        "(handempty)",
+        "(on b1 b2)",
+        "(on b3 b1)",
+        "(on b4 b6)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b5)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b3)",
+        "(clear b4)",
+        "(holding b5)",
+        "(on b3 b1)",
+        "(on b4 b6)",
+        "(on b5 b5)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b4)",
+        "(clear b5)",
+        "(handempty)",
+        "(on b4 b6)",
+        "(on b5 b3)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b3)",
+        "(holding b5)",
+        "(on b3 b1)",
+        "(on b4 b6)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b4)",
+        "(clear b5)",
+        "(handempty)",
+        "(on b3 b1)",
+        "(on b4 b6)",
+        "(on b5 b3)",
+        "(on b6 b2)",
+        "(ontable b1)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b5)",
+        "(clear b6)",
+        "(holding b4)",
+        "(on b3 b1)",
+        "(on b5 b3)",
+        "(on b6 b1)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b4)",
+        "(clear b5)",
+        "(handempty)",
+        "(on b3 b1)",
+        "(on b5 b3)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b3)",
+        "(clear b4)",
+        "(holding b5)",
+        "(on b4 b6)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b3)",
+        "(clear b4)",
+        "(clear b5)",
+        "(handempty)",
+        "(on b3 b1)",
+        "(on b4 b6)",
+        "(on b5 b5)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b5)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b3)",
+        "(clear b5)",
+        "(clear b6)",
+        "(holding b4)",
+        "(on b3 b1)",
+        "(on b3 b2)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b5)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b4)",
+        "(clear b5)",
+        "(clear b6)",
+        "(handempty)",
+        "(holding b1)",
+        "(on b3 b1)",
+        "(on b4 b3)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b5)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b4)",
+        "(clear b6)",
+        "(holding b5)",
+        "(on b1 b5)",
+        "(on b3 b1)",
+        "(on b4 b3)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b5)",
+        "(handempty)",
+        "(on b3 b1)",
+        "(on b4 b3)",
+        "(on b5 b4)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b4)",
+        "(clear b6)",
+        "(holding b5)",
+        "(on b3 b1)",
+        "(on b4 b3)",
+        "(on b5 b2)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b5)",
+        "(clear b6)",
+        "(handempty)",
+        "(on b1 b5)",
+        "(on b3 b1)",
+        "(on b4 b3)",
+        "(on b5 b4)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b4)",
+        "(clear b6)",
+        "(holding b5)",
+        "(on b3 b1)",
+        "(on b4 b3)",
+        "(on b5 b5)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b4)",
+        "(clear b5)",
+        "(clear b6)",
+        "(handempty)",
+        "(on b1 b4)",
+        "(on b3 b1)",
+        "(on b4 b3)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b5)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b2)",
+        "(clear b4)",
+        "(clear b5)",
+        "(holding b6)",
+        "(on b3 b1)",
+        "(on b4 b3)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b5)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b2)",
+        "(clear b4)",
+        "(clear b5)",
+        "(clear b6)",
+        "(handempty)",
+        "(on b3 b1)",
+        "(on b4 b3)",
+        "(on b6 b6)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b5)",
+        "(ontable b6)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b2)",
+        "(clear b4)",
+        "(clear b6)",
+        "(holding b5)",
+        "(on b3 b1)",
+        "(on b4 b3)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b4)",
+        "(clear b5)",
+        "(clear b6)",
+        "(handempty)",
+        "(on b3 b1)",
+        "(on b4 b1)",
+        "(on b4 b3)",
+        "(on b5 b2)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b6)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b2)",
+        "(clear b4)",
+        "(clear b6)",
+        "(holding b5)",
+        "(on b3 b1)",
+        "(on b3 b6)",
+        "(on b4 b3)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b6)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b4)",
+        "(clear b5)",
+        "(clear b6)",
+        "(handempty)",
+        "(on b4 b3)",
+        "(on b5 b2)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b6)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b2)",
+        "(clear b4)",
+        "(clear b6)",
+        "(holding b5)",
+        "(on b1 b5)",
+        "(on b3 b1)",
+        "(on b4 b3)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b6)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b2)",
+        "(clear b5)",
+        "(clear b6)",
+        "(handempty)",
+        "(on b4 b3)",
+        "(on b5 b4)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b6)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b2)",
+        "(clear b5)",
+        "(holding b6)",
+        "(on b3 b1)",
+        "(on b4 b3)",
+        "(on b4 b5)",
+        "(on b5 b4)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b5)",
+        "(clear b6)",
+        "(handempty)",
+        "(on b1 b2)",
+        "(on b3 b1)",
+        "(on b4 b3)",
+        "(on b5 b4)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b4)",
+        "(clear b6)",
+        "(holding b5)",
+        "(on b3 b1)",
+        "(on b4 b3)",
+        "(on b5 b6)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b5)",
+        "(clear b6)",
+        "(handempty)",
+        "(on b3 b1)",
+        "(on b4 b3)",
+        "(on b5 b4)",
+        "(on b6 b2)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b4)",
+        "(clear b6)",
+        "(holding b5)",
+        "(on b2 b4)",
+        "(on b3 b1)",
+        "(on b4 b3)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b4)",
+        "(clear b5)",
+        "(clear b6)",
+        "(handempty)",
+        "(on b3 b1)",
+        "(on b4 b3)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b5)",
+        "(ontable b6)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b4)",
+        "(clear b6)",
+        "(holding b5)",
+        "(on b2 b6)",
+        "(on b3 b1)",
+        "(on b4 b3)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)"
+      ]
+    },
+    {
+      "true": [
+        "(clear b5)",
+        "(clear b6)",
+        "(handempty)",
+        "(on b3 b1)",
+        "(on b4 b3)",
+        "(on b5 b4)",
+        "(on b6 b2)",
+        "(ontable b1)",
+        "(ontable b2)",
+        "(ontable b3)"
+      ]
+    }
+  ],
+  "actions": [
+    "(unstack b3 b2)",
+    "(stack b3 b1)",
+    "(pickup b2)",
+    "(putdown b2)",
+    "(pickup b2)",
+    "(putdown b2)",
+    "(unstack b6 b5)",
+    "(stack b6 b2)",
+    "(unstack b5 b4)",
+    "(stack b5 b3)",
+    "(pickup b4)",
+    "(stack b4 b6)",
+    "(unstack b5 b3)",
+    "(stack b5 b4)",
+    "(unstack b5 b4)",
+    "(putdown b5)",
+    "(pickup b5)",
+    "(putdown b5)",
+    "(pickup b5)",
+    "(stack b5 b3)",
+    "(unstack b5 b3)",
+    "(stack b5 b3)",
+    "(unstack b4 b6)",
+    "(stack b4 b6)",
+    "(unstack b5 b3)",
+    "(putdown b5)",
+    "(unstack b4 b6)",
+    "(stack b4 b3)",
+    "(pickup b5)",
+    "(stack b5 b4)",
+    "(unstack b5 b4)",
+    "(stack b5 b4)",
+    "(unstack b5 b4)",
+    "(putdown b5)",
+    "(unstack b6 b2)",
+    "(putdown b6)",
+    "(pickup b5)",
+    "(stack b5 b2)",
+    "(unstack b5 b2)",
+    "(stack b5 b2)",
+    "(unstack b5 b2)",
+    "(stack b5 b4)",
+    "(pickup b6)",
+    "(stack b6 b2)",
+    "(unstack b5 b4)",
+    "(stack b5 b4)",
+    "(unstack b5 b4)",
+    "(putdown b5)",
+    "(pickup b5)",
+    "(stack b5 b4)"
+  ]
+}

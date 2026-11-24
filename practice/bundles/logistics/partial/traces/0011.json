@@ -1,0 +1,1325 @@
+{
+  "format_version": 1,
+  "problem": "p04",
+  "states": [
+    {
+      "true": [
+        "(airport l3)",
+        "(at p1 l1)",
+        "(at-truck t1 l1)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l4 c2)"
+      ],
+      "unknown": [
+        "(airport l1)",
+        "(at p2 l2)",
+        "(at p3 l1)",
+        "(at p3 l4)",
+        "(at-plane plane1 l1)",
+        "(at-truck t2 l2)",
+        "(at-truck t2 l3)",
+        "(in-city l3 c2)",
+        "(in-plane p2 plane1)",
+        "(in-truck p3 t1)",
+        "(in-truck p3 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l3)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l3)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l1)",
+        "(at-plane plane1 l1)",
+        "(at-truck t1 l3)",
+        "(in-city l1 c1)",
+        "(in-city l1 c2)",
+        "(in-city l3 c1)",
+        "(in-city l4 c2)",
+        "(in-plane p1 plane1)",
+        "(in-plane p2 plane1)",
+        "(in-truck p2 t1)",
+        "(in-truck p2 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(at p1 l1)",
+        "(at p1 l2)",
+        "(at p1 l4)",
+        "(at p2 l1)",
+        "(at p2 l4)",
+        "(at-plane plane1 l1)",
+        "(at-truck t1 l4)",
+        "(at-truck t2 l2)",
+        "(in-city l1 c2)",
+        "(in-plane p1 plane1)",
+        "(in-truck p2 t1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(at p1 l3)",
+        "(at p2 l2)",
+        "(at p3 l1)",
+        "(at p3 l2)",
+        "(at-plane plane1 l1)",
+        "(at-plane plane1 l2)",
+        "(at-truck t1 l1)",
+        "(in-city l3 c1)",
+        "(in-city l4 c2)",
+        "(in-plane p3 plane1)",
+        "(in-truck p2 t1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l3)",
+        "(at-plane plane1 l3)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l4)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l1)",
+        "(at p1 l1)",
+        "(at p1 l3)",
+        "(at p2 l2)",
+        "(at p3 l1)",
+        "(at-plane plane1 l1)",
+        "(at-truck t1 l2)",
+        "(at-truck t1 l3)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c1)",
+        "(in-truck p3 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l3)",
+        "(at p1 l1)",
+        "(at p2 l1)",
+        "(at p2 l3)",
+        "(at p3 l3)",
+        "(at-plane plane1 l1)",
+        "(at-plane plane1 l2)",
+        "(at-truck t1 l1)",
+        "(at-truck t1 l2)",
+        "(in-plane p3 plane1)",
+        "(in-truck p2 t1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l4)",
+        "(in-city l2 c1)",
+        "(in-city l4 c2)"
+      ],
+      "unknown": [
+        "(at p1 l1)",
+        "(at p1 l4)",
+        "(at p3 l3)",
+        "(at-plane plane1 l1)",
+        "(at-plane plane1 l4)",
+        "(at-truck t2 l1)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c1)",
+        "(in-city l3 c1)",
+        "(in-city l3 c2)",
+        "(in-plane p2 plane1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at p1 l1)",
+        "(at-truck t1 l1)",
+        "(in-city l1 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)"
+      ],
+      "unknown": [
+        "(airport l2)",
+        "(at p3 l4)",
+        "(at-plane plane1 l1)",
+        "(at-truck t1 l3)",
+        "(at-truck t2 l4)",
+        "(in-city l2 c1)",
+        "(in-plane p3 plane1)",
+        "(in-truck p1 t1)",
+        "(in-truck p1 t2)",
+        "(in-truck p2 t1)",
+        "(in-truck p3 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at p1 l1)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)"
+      ],
+      "unknown": [
+        "(at-plane plane1 l1)",
+        "(at-plane plane1 l2)",
+        "(at-truck t1 l2)",
+        "(at-truck t2 l1)",
+        "(at-truck t2 l2)",
+        "(in-city l1 c2)",
+        "(in-city l4 c1)",
+        "(in-plane p1 plane1)",
+        "(in-plane p2 plane1)",
+        "(in-truck p2 t2)",
+        "(in-truck p3 t1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l3)",
+        "(at p1 l1)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)"
+      ],
+      "unknown": [
+        "(airport l1)",
+        "(at p2 l4)",
+        "(at-plane plane1 l3)",
+        "(at-truck t2 l1)",
+        "(at-truck t2 l2)",
+        "(in-city l1 c2)",
+        "(in-city l2 c1)",
+        "(in-plane p2 plane1)",
+        "(in-plane p3 plane1)",
+        "(in-truck p2 t1)",
+        "(in-truck p3 t1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)"
+      ],
+      "unknown": [
+        "(airport l4)",
+        "(at p1 l1)",
+        "(at p1 l3)",
+        "(at p1 l4)",
+        "(at p2 l4)",
+        "(at p3 l3)",
+        "(at-plane plane1 l2)",
+        "(at-plane plane1 l3)",
+        "(at-truck t1 l4)",
+        "(in-plane p1 plane1)",
+        "(in-truck p2 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-plane plane1 l3)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(at p1 l2)",
+        "(at p1 l3)",
+        "(at p3 l1)",
+        "(at p3 l2)",
+        "(at p3 l4)",
+        "(at-truck t1 l2)",
+        "(in-city l3 c2)",
+        "(in-city l4 c1)",
+        "(in-plane p3 plane1)",
+        "(in-truck p1 t2)",
+        "(in-truck p3 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l4)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l2)",
+        "(airport l4)",
+        "(at p1 l2)",
+        "(at p2 l2)",
+        "(at-plane plane1 l3)",
+        "(at-truck t1 l4)",
+        "(at-truck t2 l1)",
+        "(in-city l1 c1)",
+        "(in-city l3 c1)",
+        "(in-plane p1 plane1)",
+        "(in-plane p3 plane1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-plane plane1 l3)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(at p1 l4)",
+        "(at p2 l2)",
+        "(at p3 l1)",
+        "(at-plane plane1 l4)",
+        "(at-truck t1 l3)",
+        "(at-truck t1 l4)",
+        "(at-truck t2 l2)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c2)",
+        "(in-city l2 c2)",
+        "(in-plane p1 plane1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-plane plane1 l3)",
+        "(at-truck t1 l1)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l4)",
+        "(at p2 l4)",
+        "(at p3 l2)",
+        "(at-plane plane1 l1)",
+        "(at-truck t1 l4)",
+        "(at-truck t2 l1)",
+        "(at-truck t2 l2)",
+        "(at-truck t2 l3)",
+        "(at-truck t2 l4)",
+        "(in-city l3 c1)",
+        "(in-city l3 c2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l3)",
+        "(at-plane plane1 l3)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l4)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l1)",
+        "(airport l4)",
+        "(at p2 l2)",
+        "(at p3 l3)",
+        "(at p3 l4)",
+        "(in-city l1 c1)",
+        "(in-city l1 c2)",
+        "(in-city l2 c2)",
+        "(in-city l4 c1)",
+        "(in-plane p3 plane1)",
+        "(in-truck p2 t1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(at-plane plane1 l3)",
+        "(at-truck t1 l2)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l2)",
+        "(airport l3)",
+        "(at p1 l3)",
+        "(at p2 l2)",
+        "(at p2 l3)",
+        "(at-plane plane1 l2)",
+        "(at-plane plane1 l4)",
+        "(in-city l3 c1)",
+        "(in-city l3 c2)",
+        "(in-plane p2 plane1)",
+        "(in-truck p3 t1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-plane plane1 l3)",
+        "(at-truck t1 l2)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l2)",
+        "(at p2 l1)",
+        "(at p2 l3)",
+        "(at p3 l2)",
+        "(at-plane plane1 l1)",
+        "(at-plane plane1 l4)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c2)",
+        "(in-city l3 c1)",
+        "(in-plane p2 plane1)",
+        "(in-truck p1 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l4 c2)"
+      ],
+      "unknown": [
+        "(at p1 l2)",
+        "(at p1 l3)",
+        "(at p2 l3)",
+        "(at p3 l4)",
+        "(at-plane plane1 l3)",
+        "(at-plane plane1 l4)",
+        "(at-truck t1 l2)",
+        "(at-truck t2 l1)",
+        "(in-city l1 c2)",
+        "(in-city l3 c2)",
+        "(in-truck p1 t1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l3)",
+        "(at-plane plane1 l3)",
+        "(at-truck t1 l2)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l1)",
+        "(at p1 l2)",
+        "(at p2 l1)",
+        "(at p2 l4)",
+        "(at p3 l1)",
+        "(at p3 l3)",
+        "(at p3 l4)",
+        "(at-truck t2 l2)",
+        "(in-city l1 c2)",
+        "(in-plane p1 plane1)",
+        "(in-truck p3 t1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-plane plane1 l1)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l4 c2)"
+      ],
+      "unknown": [
+        "(airport l2)",
+        "(at p1 l2)",
+        "(at p2 l3)",
+        "(at p3 l3)",
+        "(at-truck t1 l2)",
+        "(at-truck t1 l3)",
+        "(at-truck t2 l1)",
+        "(in-city l3 c2)",
+        "(in-plane p1 plane1)",
+        "(in-truck p1 t1)",
+        "(in-truck p2 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-plane plane1 l1)",
+        "(at-truck t2 l3)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(at p1 l3)",
+        "(at p2 l1)",
+        "(at-plane plane1 l3)",
+        "(at-truck t1 l2)",
+        "(at-truck t1 l4)",
+        "(at-truck t2 l1)",
+        "(at-truck t2 l2)",
+        "(in-city l1 c1)",
+        "(in-truck p2 t2)",
+        "(in-truck p3 t1)",
+        "(in-truck p3 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-plane plane1 l1)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l4)",
+        "(at p2 l1)",
+        "(at p2 l3)",
+        "(at p3 l1)",
+        "(at p3 l4)",
+        "(at-truck t2 l4)",
+        "(in-city l4 c1)",
+        "(in-truck p1 t2)",
+        "(in-truck p2 t1)",
+        "(in-truck p3 t1)",
+        "(in-truck p3 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l3)",
+        "(at-plane plane1 l1)",
+        "(at-truck t1 l2)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)"
+      ],
+      "unknown": [
+        "(airport l1)",
+        "(at p2 l2)",
+        "(at p3 l1)",
+        "(at p3 l2)",
+        "(at p3 l3)",
+        "(at-plane plane1 l2)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l2)",
+        "(in-plane p1 plane1)",
+        "(in-truck p1 t1)",
+        "(in-truck p2 t1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at p1 l2)",
+        "(at-plane plane1 l1)",
+        "(at-truck t1 l2)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)"
+      ],
+      "unknown": [
+        "(airport l2)",
+        "(at p1 l3)",
+        "(at p3 l1)",
+        "(at p3 l2)",
+        "(at-plane plane1 l2)",
+        "(at-plane plane1 l4)",
+        "(at-truck t1 l1)",
+        "(in-city l1 c2)",
+        "(in-plane p2 plane1)",
+        "(in-plane p3 plane1)",
+        "(in-truck p3 t1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at p1 l2)",
+        "(at-plane plane1 l3)",
+        "(at-truck t1 l2)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)"
+      ],
+      "unknown": [
+        "(at p2 l3)",
+        "(at p3 l3)",
+        "(at p3 l4)",
+        "(at-plane plane1 l4)",
+        "(at-truck t2 l4)",
+        "(in-city l2 c2)",
+        "(in-city l4 c1)",
+        "(in-city l4 c2)",
+        "(in-truck p2 t2)",
+        "(in-truck p3 t1)",
+        "(in-truck p3 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-plane plane1 l3)",
+        "(at-truck t1 l2)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(at p3 l1)",
+        "(at p3 l3)",
+        "(at-plane plane1 l1)",
+        "(at-truck t1 l3)",
+        "(at-truck t2 l2)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c2)",
+        "(in-city l3 c1)",
+        "(in-city l4 c1)",
+        "(in-plane p3 plane1)",
+        "(in-truck p2 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l3)",
+        "(at-plane plane1 l3)",
+        "(at-truck t1 l2)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l1)",
+        "(at p1 l4)",
+        "(at p3 l2)",
+        "(at-truck t1 l4)",
+        "(at-truck t2 l3)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c2)",
+        "(in-city l4 c1)",
+        "(in-plane p1 plane1)",
+        "(in-truck p1 t2)",
+        "(in-truck p3 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l3)",
+        "(at-plane plane1 l3)",
+        "(at-truck t1 l1)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l1)",
+        "(airport l2)",
+        "(at p1 l1)",
+        "(at p2 l4)",
+        "(at p3 l1)",
+        "(at p3 l4)",
+        "(at-plane plane1 l1)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c2)",
+        "(in-city l2 c2)",
+        "(in-plane p2 plane1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-plane plane1 l3)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l2)",
+        "(at p1 l2)",
+        "(at p1 l4)",
+        "(at p3 l1)",
+        "(at-truck t1 l4)",
+        "(in-city l1 c2)",
+        "(in-city l2 c2)",
+        "(in-plane p1 plane1)",
+        "(in-plane p2 plane1)",
+        "(in-truck p1 t2)",
+        "(in-truck p2 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l3)",
+        "(at-plane plane1 l3)",
+        "(at-truck t1 l1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l1)",
+        "(airport l2)",
+        "(airport l4)",
+        "(at p3 l1)",
+        "(at p3 l2)",
+        "(at-truck t1 l2)",
+        "(at-truck t2 l2)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c1)",
+        "(in-truck p2 t1)",
+        "(in-truck p3 t1)"
+      ]
+    },
+    {
+      "true": [
+        "(at-truck t1 l1)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)"
+      ],
+      "unknown": [
+        "(airport l1)",
+        "(airport l3)",
+        "(airport l4)",
+        "(at p1 l4)",
+        "(at p2 l1)",
+        "(at-plane plane1 l3)",
+        "(at-truck t2 l4)",
+        "(in-city l4 c1)",
+        "(in-plane p2 plane1)",
+        "(in-truck p1 t1)",
+        "(in-truck p1 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-plane plane1 l1)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)"
+      ],
+      "unknown": [
+        "(airport l2)",
+        "(at p2 l3)",
+        "(at p2 l4)",
+        "(at p3 l3)",
+        "(at-truck t2 l1)",
+        "(in-city l4 c2)",
+        "(in-plane p2 plane1)",
+        "(in-plane p3 plane1)",
+        "(in-truck p1 t1)",
+        "(in-truck p1 t2)",
+        "(in-truck p2 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-plane plane1 l1)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)"
+      ],
+      "unknown": [
+        "(at p1 l3)",
+        "(at p2 l1)",
+        "(at p2 l2)",
+        "(at-plane plane1 l3)",
+        "(at-truck t2 l1)",
+        "(at-truck t2 l2)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-plane p2 plane1)",
+        "(in-truck p1 t1)",
+        "(in-truck p3 t1)"
+      ]
+    },
+    {
+      "true": [
+        "(at-plane plane1 l1)",
+        "(in-city l1 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at p2 l1)",
+        "(at p2 l2)",
+        "(at p2 l4)",
+        "(at p3 l3)",
+        "(at-truck t1 l2)",
+        "(at-truck t1 l4)",
+        "(at-truck t2 l3)",
+        "(at-truck t2 l4)",
+        "(in-city l2 c1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-truck t2 l4)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)"
+      ],
+      "unknown": [
+        "(at p1 l3)",
+        "(at-plane plane1 l1)",
+        "(at-plane plane1 l4)",
+        "(at-truck t1 l2)",
+        "(at-truck t2 l1)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c1)",
+        "(in-plane p1 plane1)",
+        "(in-truck p1 t1)",
+        "(in-truck p2 t1)",
+        "(in-truck p2 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-plane plane1 l1)",
+        "(at-truck t1 l2)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c1)",
+        "(in-city l3 c2)"
+      ],
+      "unknown": [
+        "(at p1 l2)",
+        "(at p1 l3)",
+        "(at p2 l2)",
+        "(at-plane plane1 l2)",
+        "(at-plane plane1 l3)",
+        "(at-truck t2 l2)",
+        "(at-truck t2 l3)",
+        "(in-city l2 c1)",
+        "(in-city l3 c1)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l3)",
+        "(at-plane plane1 l1)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c1)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l1)",
+        "(airport l4)",
+        "(at p1 l2)",
+        "(at p1 l3)",
+        "(at-plane plane1 l2)",
+        "(at-truck t1 l3)",
+        "(at-truck t2 l1)",
+        "(at-truck t2 l3)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-plane p3 plane1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-truck t2 l3)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(at p1 l3)",
+        "(at p2 l1)",
+        "(at p3 l2)",
+        "(at-plane plane1 l1)",
+        "(at-truck t1 l1)",
+        "(at-truck t1 l2)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c1)",
+        "(in-truck p1 t2)",
+        "(in-truck p2 t1)",
+        "(in-truck p3 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-plane plane1 l1)",
+        "(at-truck t1 l2)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c1)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(at p2 l2)",
+        "(at p2 l4)",
+        "(at p3 l1)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l1)",
+        "(at-truck t2 l4)",
+        "(in-city l2 c1)",
+        "(in-city l3 c1)",
+        "(in-city l3 c2)",
+        "(in-plane p2 plane1)",
+        "(in-truck p3 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-plane plane1 l1)",
+        "(at-truck t2 l3)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)"
+      ],
+      "unknown": [
+        "(at p1 l2)",
+        "(at p3 l1)",
+        "(at-truck t1 l2)",
+        "(at-truck t1 l3)",
+        "(at-truck t1 l4)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-plane p1 plane1)",
+        "(in-plane p3 plane1)",
+        "(in-truck p1 t1)",
+        "(in-truck p3 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l3)",
+        "(at-truck t1 l2)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l1)",
+        "(at p2 l2)",
+        "(at-plane plane1 l1)",
+        "(at-plane plane1 l2)",
+        "(at-truck t1 l1)",
+        "(at-truck t1 l4)",
+        "(at-truck t2 l2)",
+        "(in-city l2 c2)",
+        "(in-city l3 c1)",
+        "(in-plane p3 plane1)",
+        "(in-truck p3 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-plane plane1 l1)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l4)",
+        "(at p3 l1)",
+        "(at p3 l2)",
+        "(at p3 l4)",
+        "(at-plane plane1 l4)",
+        "(at-truck t1 l2)",
+        "(at-truck t1 l3)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c2)",
+        "(in-city l4 c1)",
+        "(in-truck p2 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(at p1 l3)",
+        "(at p1 l4)",
+        "(at p2 l2)",
+        "(at-plane plane1 l3)",
+        "(at-plane plane1 l4)",
+        "(at-truck t1 l2)",
+        "(at-truck t1 l3)",
+        "(at-truck t2 l1)",
+        "(at-truck t2 l3)",
+        "(in-plane p3 plane1)",
+        "(in-truck p2 t1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l3)",
+        "(at-plane plane1 l3)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l1)",
+        "(at p1 l1)",
+        "(at p1 l3)",
+        "(at p2 l1)",
+        "(at p3 l4)",
+        "(at-truck t1 l1)",
+        "(at-truck t1 l2)",
+        "(in-city l2 c2)",
+        "(in-city l3 c1)",
+        "(in-plane p1 plane1)",
+        "(in-truck p1 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-plane plane1 l1)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l4)",
+        "(at p1 l1)",
+        "(at p1 l2)",
+        "(at p2 l4)",
+        "(at p3 l4)",
+        "(at-plane plane1 l3)",
+        "(at-truck t1 l2)",
+        "(at-truck t2 l1)",
+        "(in-city l3 c2)",
+        "(in-plane p1 plane1)",
+        "(in-plane p3 plane1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-plane plane1 l1)",
+        "(at-truck t1 l1)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l2)",
+        "(at p1 l2)",
+        "(at-plane plane1 l4)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l2 c2)",
+        "(in-city l3 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-plane p2 plane1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-plane plane1 l1)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l2)",
+        "(airport l4)",
+        "(at p1 l4)",
+        "(at p2 l2)",
+        "(at p3 l3)",
+        "(at-plane plane1 l4)",
+        "(at-truck t2 l2)",
+        "(in-city l1 c2)",
+        "(in-city l3 c1)",
+        "(in-truck p1 t2)",
+        "(in-truck p3 t1)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l3)",
+        "(at-plane plane1 l1)",
+        "(at-truck t1 l2)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l1)",
+        "(at p2 l1)",
+        "(at-plane plane1 l4)",
+        "(at-truck t1 l1)",
+        "(in-city l1 c2)",
+        "(in-city l2 c1)",
+        "(in-plane p1 plane1)",
+        "(in-truck p1 t2)",
+        "(in-truck p2 t1)",
+        "(in-truck p3 t1)",
+        "(in-truck p3 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-plane plane1 l1)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l3)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(at p2 l3)",
+        "(at-plane plane1 l2)",
+        "(at-plane plane1 l4)",
+        "(at-truck t2 l1)",
+        "(at-truck t2 l4)",
+        "(in-city l1 c1)",
+        "(in-city l1 c2)",
+        "(in-city l3 c1)",
+        "(in-plane p1 plane1)",
+        "(in-truck p2 t1)",
+        "(in-truck p2 t2)"
+      ]
+    },
+    {
+      "true": [
+        "(airport l1)",
+        "(airport l3)",
+        "(at-plane plane1 l3)",
+        "(at-truck t1 l1)",
+        "(at-truck t2 l3)",
+        "(in-city l1 c1)",
+        "(in-city l2 c1)",
+        "(in-city l3 c2)",
+        "(in-truck p1 t1)"
+      ],
+      "unknown": [
+        "(airport l4)",
+        "(at p1 l1)",
+        "(at p2 l1)",
+        "(at p2 l3)",
+        "(at p3 l2)",
+        "(at-plane plane1 l4)",
+        "(at-truck t1 l2)",
+        "(at-truck t2 l2)",
+        "(in-city l4 c2)",
+        "(in-truck p1 t2)",
+        "(in-truck p2 t2)"
+      ]
+    }
+  ],
+  "actions": [
+    "(load-truck p1 t1 l1)",
+    "(drive t2 l3 l3 c2)",
+    "(drive t2 l3 l4 c2)",
+    "(fly plane1 l1 l3)",
+    "(fly plane1 l3 l1)",
+    "(unload-truck p1 t1 l1)",
+    "(drive t1 l1 l1 c1)",
+    "(fly plane1 l1 l1)",
+    "(fly plane1 l1 l3)",
+    "(drive t1 l1 l1 c1)",
+    "(load-truck p1 t1 l1)",
+    "(fly plane1 l3 l3)",
+    "(drive t2 l4 l4 c2)",
+    "(drive t2 l4 l3 c2)",
+    "(drive t2 l3 l4 c2)",
+    "(drive t1 l1 l2 c1)",
+    "(drive t2 l4 l4 c2)",
+    "(fly plane1 l3 l3)",
+    "(drive t2 l4 l3 c2)",
+    "(fly plane1 l3 l1)",
+    "(drive t2 l3 l3 c2)",
+    "(drive t1 l2 l1 c1)",
+    "(drive t1 l1 l2 c1)",
+    "(unload-truck p1 t1 l2)",
+    "(fly plane1 l1 l3)",
+    "(load-truck p1 t1 l2)",
+    "(fly plane1 l3 l3)",
+    "(drive t1 l2 l1 c1)",
+    "(fly plane1 l3 l3)",
+    "(drive t2 l3 l4 c2)",
+    "(drive t2 l4 l3 c2)",
+    "(fly plane1 l3 l1)",
+    "(drive t2 l3 l3 c2)",
+    "(drive t1 l1 l2 c1)",
+    "(drive t2 l3 l4 c2)",
+    "(drive t2 l4 l4 c2)",
+    "(drive t1 l2 l1 c1)",
+    "(drive t2 l4 l3 c2)",
+    "(drive t1 l1 l2 c1)",
+    "(drive t1 l2 l2 c1)",
+    "(drive t2 l3 l3 c2)",
+    "(drive t2 l3 l4 c2)",
+    "(fly plane1 l1 l3)",
+    "(drive t1 l2 l1 c1)",
+    "(fly plane1 l3 l1)",
+    "(fly plane1 l1 l1)",
+    "(drive t2 l4 l3 c2)",
+    "(drive t1 l1 l2 c1)",
+    "(drive t1 l2 l1 c1)",
+    "(fly plane1 l1 l3)"
+  ]
+}

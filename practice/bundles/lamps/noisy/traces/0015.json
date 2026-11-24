@@ -1,0 +1,695 @@
+{
+  "format_version": 1,
+  "problem": "p01",
+  "states": [
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s2)",
+        "(free s3)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s3)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l4 s3)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)",
+        "(plugged l4 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s1)",
+        "(free s2)",
+        "(free s3)",
+        "(lit l1)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)",
+        "(plugged l3 s3)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(fits l4 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(lit l1)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(fits l2 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l4 s2)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(fits l2 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s1)",
+        "(free s2)",
+        "(free s3)",
+        "(lit l4)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(fits l4 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(fits l1 s2)",
+        "(free s2)",
+        "(free s3)",
+        "(lit l1)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(lit l3)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(lit l1)",
+        "(plugged l1 s1)",
+        "(plugged l3 s3)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(fits l4 s3)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l4 s2)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(fits l2 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s1)",
+        "(free s3)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(fits l3 s2)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s1)",
+        "(free s2)",
+        "(free s3)",
+        "(lit l3)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)",
+        "(plugged l2 s2)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(lit l1)",
+        "(plugged l1 s1)",
+        "(plugged l4 s2)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s2)",
+        "(free s3)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l2)",
+        "(dark l3)",
+        "(fits l1 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(lit l1)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(fits l2 s2)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s2)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)",
+        "(plugged l3 s2)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(lit l1)",
+        "(plugged l1 s1)",
+        "(plugged l1 s2)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(fits l4 s2)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(fits l3 s1)",
+        "(free s1)",
+        "(free s2)",
+        "(free s3)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)",
+        "(plugged l3 s2)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(fits l2 s2)",
+        "(free s1)",
+        "(free s2)",
+        "(free s3)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(fits l2 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(free s1)",
+        "(free s2)",
+        "(free s3)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(fits l4 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(fits l2 s3)",
+        "(free s1)",
+        "(free s2)",
+        "(free s3)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)",
+        "(plugged l3 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(free s2)",
+        "(free s3)",
+        "(lit l1)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(free s1)",
+        "(free s2)",
+        "(free s3)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(fits l3 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(lit l1)",
+        "(plugged l1 s1)",
+        "(plugged l3 s3)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(lit l2)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s1)",
+        "(free s2)",
+        "(free s3)",
+        "(lit l4)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l1)",
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(free s2)",
+        "(free s3)",
+        "(lit l3)",
+        "(plugged l1 s1)"
+      ]
+    },
+    {
+      "true": [
+        "(dark l2)",
+        "(dark l3)",
+        "(dark l4)",
+        "(fits l1 s1)",
+        "(fits l2 s3)",
+        "(free s2)",
+        "(free s3)",
+        "(lit l1)",
+        "(plugged l1 s1)"
+      ]
+    }
+  ],
+  "actions": [
+    "(plug-in l1 s1)",
+    "(unplug l1 s1)",
+    "(plug-in l1 s1)",
+    "(switch-on l1 s1)",
+    "(switch-off l1 s1)",
+    "(switch-on l1 s1)",
+    "(switch-off l1 s1)",
+    "(unplug l1 s1)",
+    "(plug-in l1 s1)",
+    "(unplug l1 s1)",
+    "(plug-in l1 s1)",
+    "(switch-on l1 s1)",
+    "(switch-off l1 s1)",
+    "(switch-on l1 s1)",
+    "(switch-off l1 s1)",
+    "(unplug l1 s1)",
+    "(plug-in l1 s1)",
+    "(unplug l1 s1)",
+    "(plug-in l1 s1)",
+    "(unplug l1 s1)",
+    "(plug-in l1 s1)",
+    "(switch-on l1 s1)",
+    "(switch-off l1 s1)",
+    "(switch-on l1 s1)",
+    "(switch-off l1 s1)",
+    "(unplug l1 s1)",
+    "(plug-in l1 s1)",
+    "(switch-on l1 s1)",
+    "(switch-off l1 s1)",
+    "(switch-on l1 s1)",
+    "(switch-off l1 s1)",
+    "(unplug l1 s1)",
+    "(plug-in l1 s1)",
+    "(switch-on l1 s1)",
+    "(switch-off l1 s1)",
+    "(unplug l1 s1)",
+    "(plug-in l1 s1)",
+    "(unplug l1 s1)",
+    "(plug-in l1 s1)",
+    "(unplug l1 s1)",
+    "(plug-in l1 s1)",
+    "(switch-on l1 s1)",
+    "(switch-off l1 s1)",
+    "(unplug l1 s1)",
+    "(plug-in l1 s1)",
+    "(switch-on l1 s1)",
+    "(switch-off l1 s1)",
+    "(unplug l1 s1)",
+    "(plug-in l1 s1)",
+    "(switch-on l1 s1)"
+  ]
+}

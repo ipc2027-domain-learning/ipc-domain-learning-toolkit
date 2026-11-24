@@ -1,0 +1,12 @@
+{
+  "format_version": 1,
+  "sub_track": "action-only",
+  "problems": [
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p05"
+  ],
+  "max_trace_length": 50
+}

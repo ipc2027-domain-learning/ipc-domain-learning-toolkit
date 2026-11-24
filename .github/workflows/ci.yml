@@ -1,0 +1,27 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e '.[test]'
+      - name: Test suite
+        run: pytest -q
+      - name: Practice domains
+        run: |
+          for d in practice/*/; do
+            [ -f "$d/recipe.json" ] || continue
+            ipc-dlt check-domain-dir "$d"
+          done
+      - name: Practice bundles match their domains and the published seed
+        run: |
+          for d in practice/*/; do
+            [ -f "$d/recipe.json" ] || continue
+            n=$(basename "$d")
+            ipc-dlt regenerate --check "practice/bundles/$n" "$d" practice/seed.json
+          done

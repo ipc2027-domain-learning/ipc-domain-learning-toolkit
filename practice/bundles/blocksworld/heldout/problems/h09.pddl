@@ -1,0 +1,6 @@
+(define (problem blocksworld-h09)
+  (:domain blocksworld)
+  (:objects x1 x2 x3 - block)
+  (:init (handempty) (ontable b1) (on b2 b1) (on b3 b2) (clear b3) (ontable b4) (on b5 b4) (on b6 b5) (clear b6) (ontable x1) (clear x1) (ontable x2) (on x3 x2) (clear x3))
+  (:goal (and  (on x3 b6) (on b1 x3) (on b5 x1) (on b4 b5) (on x2 b4)))
+)

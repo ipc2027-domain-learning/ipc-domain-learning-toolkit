@@ -1,0 +1,6 @@
+(define (problem gripper-h10)
+  (:domain gripper)
+  (:objects x1 x2 - ball)
+  (:init (at-robby rooma) (free left) (carry x1 right) (at x2 roomb) (at ball1 rooma) (at ball4 roomb))
+  (:goal (and (at x1 roomb) (at x2 rooma) (at ball1 roomb) (at ball4 rooma)))
+)

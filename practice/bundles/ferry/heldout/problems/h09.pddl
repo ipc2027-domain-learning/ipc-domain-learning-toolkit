@@ -1,0 +1,6 @@
+(define (problem ferry-h09)
+  (:domain ferry)
+  (:objects x1 x2 x3 - car)
+  (:init (not-eq a b) (not-eq a c) (not-eq a d) (not-eq a e) (not-eq b a) (not-eq b c) (not-eq b d) (not-eq b e) (not-eq c a) (not-eq c b) (not-eq c d) (not-eq c e) (not-eq d a) (not-eq d b) (not-eq d c) (not-eq d e) (not-eq e a) (not-eq e b) (not-eq e c) (not-eq e d) (at-ferry e) (empty-ferry) (at car1 a) (at car2 b) (at car3 c) (at car4 d) (at car5 e) (at x1 a) (at x2 c) (at x3 e))
+  (:goal (and (at car1 b) (at car2 c) (at car3 d) (at car4 e) (at car5 a) (at x1 e) (at x2 a) (at x3 c)))
+)

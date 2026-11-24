@@ -1,0 +1,5 @@
+(define (problem lamps-d1)
+  (:domain lamps)
+  (:init (fits l1 s1) (free s1) (free s2) (free s3) (dark l1) (dark l2) (dark l3) (dark l4))
+  (:goal (and (lit l1)))
+)

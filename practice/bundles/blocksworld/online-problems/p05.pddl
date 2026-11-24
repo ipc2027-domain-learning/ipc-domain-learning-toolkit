@@ -1,0 +1,5 @@
+(define (problem blocksworld-d4)
+  (:domain blocksworld)
+  (:init (handempty) (ontable b1) (on b2 b1) (on b3 b2) (clear b3) (ontable b4) (on b5 b4) (clear b5))
+  (:goal (and  (on b4 b5) (on b2 b3) (on b1 b2)))
+)

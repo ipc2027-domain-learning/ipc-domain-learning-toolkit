@@ -1,0 +1,839 @@
+{
+  "format_version": 1,
+  "problem": "p04",
+  "states": [
+    {
+      "true": [
+        "(at ball3 roomb)",
+        "(at ball4 rooma)",
+        "(free left)"
+      ],
+      "unknown": [
+        "(at ball2 rooma)",
+        "(at-robby rooma)",
+        "(carry ball1 left)",
+        "(carry ball1 right)",
+        "(carry ball2 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball2 rooma)",
+        "(at-robby roomb)",
+        "(carry ball1 right)"
+      ],
+      "unknown": [
+        "(at ball2 roomb)",
+        "(at ball3 roomb)",
+        "(at ball4 rooma)",
+        "(carry ball2 left)",
+        "(free left)"
+      ]
+    },
+    {
+      "true": [
+        "(at-robby roomb)",
+        "(carry ball1 right)"
+      ],
+      "unknown": [
+        "(at ball1 roomb)",
+        "(at ball2 rooma)",
+        "(at ball4 rooma)",
+        "(at-robby rooma)",
+        "(carry ball3 left)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball2 rooma)",
+        "(at ball4 rooma)",
+        "(free right)"
+      ],
+      "unknown": [
+        "(at ball1 rooma)",
+        "(at ball1 roomb)",
+        "(at-robby roomb)",
+        "(carry ball3 left)",
+        "(carry ball4 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 roomb)",
+        "(at ball2 rooma)",
+        "(at ball3 roomb)",
+        "(at-robby roomb)",
+        "(free left)",
+        "(free right)"
+      ],
+      "unknown": [
+        "(at ball3 rooma)",
+        "(at ball4 rooma)",
+        "(carry ball1 left)",
+        "(carry ball2 left)",
+        "(carry ball4 left)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball2 rooma)",
+        "(at ball3 roomb)",
+        "(at-robby roomb)",
+        "(carry ball1 right)"
+      ],
+      "unknown": [
+        "(at ball1 rooma)",
+        "(at ball2 roomb)",
+        "(at ball4 rooma)",
+        "(carry ball2 left)",
+        "(free left)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball2 rooma)",
+        "(at ball3 roomb)",
+        "(carry ball1 right)",
+        "(free left)"
+      ],
+      "unknown": [
+        "(at ball1 roomb)",
+        "(at ball4 rooma)",
+        "(at-robby roomb)",
+        "(carry ball3 left)",
+        "(carry ball3 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 roomb)",
+        "(at ball2 rooma)",
+        "(at ball3 roomb)",
+        "(at ball4 rooma)",
+        "(at-robby roomb)",
+        "(free left)",
+        "(free right)"
+      ],
+      "unknown": [
+        "(at ball3 rooma)",
+        "(at ball4 roomb)",
+        "(carry ball1 left)",
+        "(carry ball2 right)",
+        "(carry ball3 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 roomb)",
+        "(at ball2 rooma)",
+        "(at-robby roomb)",
+        "(free left)"
+      ],
+      "unknown": [
+        "(at ball1 rooma)",
+        "(at ball4 rooma)",
+        "(carry ball1 left)",
+        "(carry ball1 right)",
+        "(carry ball3 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 roomb)",
+        "(at ball2 rooma)",
+        "(at ball4 rooma)",
+        "(carry ball3 right)",
+        "(free left)"
+      ],
+      "unknown": [
+        "(at ball1 rooma)",
+        "(at ball3 rooma)",
+        "(at-robby rooma)",
+        "(carry ball1 left)",
+        "(carry ball1 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball2 rooma)",
+        "(at ball4 rooma)",
+        "(at-robby rooma)",
+        "(carry ball3 right)",
+        "(free left)"
+      ],
+      "unknown": [
+        "(at ball1 roomb)",
+        "(at ball4 roomb)",
+        "(carry ball2 left)",
+        "(carry ball4 left)",
+        "(carry ball4 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 roomb)",
+        "(at ball2 rooma)",
+        "(at-robby roomb)",
+        "(carry ball3 right)",
+        "(free left)"
+      ],
+      "unknown": [
+        "(at ball2 roomb)",
+        "(at ball3 rooma)",
+        "(at ball4 rooma)",
+        "(at-robby rooma)",
+        "(free right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 roomb)",
+        "(at ball2 rooma)",
+        "(at-robby roomb)",
+        "(free left)"
+      ],
+      "unknown": [
+        "(at ball1 rooma)",
+        "(at ball3 rooma)",
+        "(at ball4 rooma)",
+        "(carry ball3 right)",
+        "(carry ball4 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball2 rooma)",
+        "(at ball4 rooma)",
+        "(at-robby roomb)",
+        "(carry ball1 left)",
+        "(carry ball3 right)"
+      ],
+      "unknown": [
+        "(at ball1 rooma)",
+        "(at ball3 roomb)",
+        "(at ball4 roomb)",
+        "(carry ball1 right)",
+        "(carry ball2 left)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball3 roomb)",
+        "(at ball4 rooma)",
+        "(at-robby roomb)",
+        "(free right)"
+      ],
+      "unknown": [
+        "(at ball2 rooma)",
+        "(at-robby rooma)",
+        "(carry ball1 left)",
+        "(carry ball1 right)",
+        "(carry ball4 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball2 rooma)",
+        "(at ball4 rooma)",
+        "(at-robby roomb)",
+        "(carry ball1 left)",
+        "(free right)"
+      ],
+      "unknown": [
+        "(at ball3 rooma)",
+        "(at ball3 roomb)",
+        "(carry ball2 left)",
+        "(carry ball3 left)",
+        "(carry ball3 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 roomb)",
+        "(at ball4 rooma)",
+        "(at-robby roomb)",
+        "(free left)",
+        "(free right)"
+      ],
+      "unknown": [
+        "(at ball1 rooma)",
+        "(at ball2 rooma)",
+        "(at ball3 roomb)",
+        "(carry ball2 left)",
+        "(carry ball4 left)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball3 roomb)",
+        "(at ball4 rooma)",
+        "(at-robby roomb)",
+        "(carry ball1 left)",
+        "(free right)"
+      ],
+      "unknown": [
+        "(at ball2 rooma)",
+        "(at ball4 roomb)",
+        "(carry ball3 left)",
+        "(carry ball3 right)",
+        "(carry ball4 left)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball2 rooma)",
+        "(at ball4 rooma)",
+        "(carry ball1 left)",
+        "(carry ball3 right)"
+      ],
+      "unknown": [
+        "(at ball1 roomb)",
+        "(at ball2 roomb)",
+        "(at-robby roomb)",
+        "(carry ball4 left)",
+        "(carry ball4 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball2 rooma)",
+        "(at ball4 rooma)",
+        "(at-robby roomb)",
+        "(carry ball3 right)"
+      ],
+      "unknown": [
+        "(at ball1 roomb)",
+        "(carry ball1 left)",
+        "(carry ball2 left)",
+        "(carry ball3 left)",
+        "(free right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball4 rooma)",
+        "(at-robby rooma)",
+        "(carry ball1 left)",
+        "(carry ball3 right)"
+      ],
+      "unknown": [
+        "(at ball1 rooma)",
+        "(at ball1 roomb)",
+        "(at ball2 rooma)",
+        "(at ball2 roomb)",
+        "(carry ball2 left)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at ball4 rooma)",
+        "(at-robby rooma)",
+        "(carry ball3 right)",
+        "(free left)"
+      ],
+      "unknown": [
+        "(at ball2 rooma)",
+        "(at ball3 roomb)",
+        "(at ball4 roomb)",
+        "(at-robby roomb)",
+        "(carry ball1 left)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at ball2 rooma)",
+        "(at ball4 rooma)",
+        "(at-robby rooma)",
+        "(free left)"
+      ],
+      "unknown": [
+        "(at ball1 roomb)",
+        "(carry ball2 left)",
+        "(carry ball3 right)",
+        "(carry ball4 left)",
+        "(carry ball4 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball4 rooma)",
+        "(at-robby rooma)",
+        "(carry ball2 left)",
+        "(carry ball3 right)"
+      ],
+      "unknown": [
+        "(at ball1 rooma)",
+        "(at ball1 roomb)",
+        "(at ball3 rooma)",
+        "(carry ball1 left)",
+        "(carry ball1 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at ball4 rooma)",
+        "(at-robby roomb)"
+      ],
+      "unknown": [
+        "(at ball2 rooma)",
+        "(at ball3 rooma)",
+        "(carry ball1 right)",
+        "(carry ball2 left)",
+        "(carry ball3 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at ball2 roomb)",
+        "(at ball4 rooma)",
+        "(at-robby roomb)",
+        "(carry ball3 right)"
+      ],
+      "unknown": [
+        "(at ball3 roomb)",
+        "(at-robby rooma)",
+        "(carry ball1 left)",
+        "(carry ball2 right)",
+        "(free left)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at ball2 roomb)",
+        "(at ball4 rooma)",
+        "(at-robby roomb)",
+        "(free left)",
+        "(free right)"
+      ],
+      "unknown": [
+        "(at ball3 roomb)",
+        "(at ball4 roomb)",
+        "(carry ball1 left)",
+        "(carry ball1 right)",
+        "(carry ball4 left)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at ball3 roomb)",
+        "(at ball4 rooma)",
+        "(at-robby roomb)",
+        "(carry ball2 right)",
+        "(free left)"
+      ],
+      "unknown": [
+        "(at ball2 roomb)",
+        "(at ball3 rooma)",
+        "(at-robby rooma)",
+        "(carry ball3 left)",
+        "(carry ball4 left)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at ball3 roomb)",
+        "(at ball4 rooma)",
+        "(at-robby roomb)",
+        "(free right)"
+      ],
+      "unknown": [
+        "(at ball2 roomb)",
+        "(carry ball1 left)",
+        "(carry ball2 right)",
+        "(carry ball3 left)",
+        "(free left)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at ball4 rooma)",
+        "(at-robby roomb)",
+        "(carry ball3 left)",
+        "(free right)"
+      ],
+      "unknown": [
+        "(at ball1 roomb)",
+        "(at ball2 roomb)",
+        "(at ball3 rooma)",
+        "(carry ball4 right)",
+        "(free left)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at ball2 roomb)",
+        "(at ball4 rooma)",
+        "(at-robby rooma)",
+        "(carry ball3 left)",
+        "(free right)"
+      ],
+      "unknown": [
+        "(at ball1 roomb)",
+        "(at ball3 rooma)",
+        "(at ball4 roomb)",
+        "(carry ball2 left)",
+        "(carry ball3 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball2 roomb)",
+        "(carry ball1 right)",
+        "(carry ball3 left)"
+      ],
+      "unknown": [
+        "(at ball1 roomb)",
+        "(at ball3 roomb)",
+        "(at ball4 rooma)",
+        "(at-robby rooma)",
+        "(carry ball4 left)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball2 roomb)",
+        "(at ball4 rooma)",
+        "(at-robby roomb)",
+        "(carry ball1 right)",
+        "(carry ball3 left)"
+      ],
+      "unknown": [
+        "(at ball1 rooma)",
+        "(at ball2 rooma)",
+        "(carry ball2 left)",
+        "(carry ball2 right)",
+        "(carry ball3 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball2 roomb)",
+        "(at ball4 rooma)",
+        "(at-robby roomb)",
+        "(carry ball1 right)"
+      ],
+      "unknown": [
+        "(at ball1 roomb)",
+        "(at ball3 roomb)",
+        "(carry ball1 left)",
+        "(carry ball3 left)",
+        "(free left)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball2 roomb)",
+        "(at ball4 rooma)",
+        "(carry ball1 right)",
+        "(carry ball3 left)"
+      ],
+      "unknown": [
+        "(at ball2 rooma)",
+        "(at ball3 roomb)",
+        "(at-robby roomb)",
+        "(carry ball1 left)",
+        "(carry ball4 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball4 rooma)",
+        "(at-robby rooma)",
+        "(carry ball1 right)",
+        "(carry ball3 left)"
+      ],
+      "unknown": [
+        "(at ball1 roomb)",
+        "(at ball2 roomb)",
+        "(at ball3 rooma)",
+        "(carry ball4 left)",
+        "(free right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball3 rooma)",
+        "(at ball4 rooma)",
+        "(at-robby rooma)",
+        "(carry ball1 right)"
+      ],
+      "unknown": [
+        "(at ball1 rooma)",
+        "(at ball2 roomb)",
+        "(at ball4 roomb)",
+        "(carry ball2 left)",
+        "(free left)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball3 rooma)",
+        "(carry ball4 left)"
+      ],
+      "unknown": [
+        "(at ball1 roomb)",
+        "(at ball2 roomb)",
+        "(at ball3 roomb)",
+        "(at-robby rooma)",
+        "(carry ball1 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at-robby rooma)",
+        "(free right)"
+      ],
+      "unknown": [
+        "(at ball2 rooma)",
+        "(at ball2 roomb)",
+        "(at ball3 rooma)",
+        "(carry ball2 right)",
+        "(carry ball4 left)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at ball2 roomb)",
+        "(at ball3 rooma)",
+        "(carry ball4 left)",
+        "(free right)"
+      ],
+      "unknown": [
+        "(at ball4 rooma)",
+        "(at ball4 roomb)",
+        "(at-robby rooma)",
+        "(at-robby roomb)",
+        "(carry ball2 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at ball3 rooma)",
+        "(free right)"
+      ],
+      "unknown": [
+        "(at ball2 roomb)",
+        "(at-robby rooma)",
+        "(carry ball1 left)",
+        "(carry ball2 right)",
+        "(carry ball4 left)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at ball2 roomb)",
+        "(at ball4 rooma)",
+        "(at-robby rooma)",
+        "(free right)"
+      ],
+      "unknown": [
+        "(at ball1 roomb)",
+        "(at ball3 rooma)",
+        "(at ball3 roomb)",
+        "(carry ball1 right)",
+        "(free left)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at-robby rooma)",
+        "(carry ball3 left)",
+        "(free right)"
+      ],
+      "unknown": [
+        "(at ball2 roomb)",
+        "(at ball3 rooma)",
+        "(at ball4 rooma)",
+        "(at ball4 roomb)",
+        "(carry ball3 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at ball2 roomb)",
+        "(at ball4 rooma)",
+        "(at-robby rooma)",
+        "(carry ball3 left)"
+      ],
+      "unknown": [
+        "(at ball2 rooma)",
+        "(carry ball2 right)",
+        "(carry ball4 left)",
+        "(carry ball4 right)",
+        "(free right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at ball2 roomb)",
+        "(at-robby rooma)"
+      ],
+      "unknown": [
+        "(at ball1 roomb)",
+        "(at ball2 rooma)",
+        "(carry ball2 left)",
+        "(carry ball3 left)",
+        "(carry ball4 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at ball2 roomb)"
+      ],
+      "unknown": [
+        "(at ball1 roomb)",
+        "(at ball4 rooma)",
+        "(at-robby rooma)",
+        "(carry ball3 left)",
+        "(carry ball4 right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at ball2 roomb)",
+        "(at ball4 rooma)",
+        "(carry ball3 left)",
+        "(free right)"
+      ],
+      "unknown": [
+        "(at ball3 roomb)",
+        "(at-robby rooma)",
+        "(at-robby roomb)",
+        "(carry ball1 right)",
+        "(free left)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at ball2 roomb)",
+        "(at ball3 rooma)",
+        "(at ball4 rooma)",
+        "(free left)"
+      ],
+      "unknown": [
+        "(at ball3 roomb)",
+        "(at-robby rooma)",
+        "(at-robby roomb)",
+        "(carry ball2 left)",
+        "(free right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at ball2 roomb)",
+        "(at ball3 rooma)",
+        "(at-robby rooma)",
+        "(carry ball4 right)"
+      ],
+      "unknown": [
+        "(at ball4 rooma)",
+        "(at ball4 roomb)",
+        "(at-robby roomb)",
+        "(free left)",
+        "(free right)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at ball3 rooma)",
+        "(carry ball4 right)"
+      ],
+      "unknown": [
+        "(at ball2 roomb)",
+        "(at ball3 roomb)",
+        "(at ball4 roomb)",
+        "(at-robby rooma)",
+        "(free left)"
+      ]
+    },
+    {
+      "true": [
+        "(at ball1 rooma)",
+        "(at ball2 roomb)",
+        "(at ball3 rooma)",
+        "(at-robby rooma)",
+        "(free left)"
+      ],
+      "unknown": [
+        "(at ball4 rooma)",
+        "(carry ball1 right)",
+        "(carry ball3 right)",
+        "(carry ball4 right)",
+        "(free right)"
+      ]
+    }
+  ],
+  "actions": [
+    "(move rooma roomb)",
+    "(pick ball3 roomb left)",
+    "(drop ball1 roomb right)",
+    "(drop ball3 roomb left)",
+    "(pick ball1 roomb right)",
+    "(move roomb roomb)",
+    "(drop ball1 roomb right)",
+    "(pick ball3 roomb right)",
+    "(move roomb rooma)",
+    "(move rooma rooma)",
+    "(move rooma roomb)",
+    "(move roomb roomb)",
+    "(pick ball1 roomb left)",
+    "(drop ball3 roomb right)",
+    "(move roomb roomb)",
+    "(drop ball1 roomb left)",
+    "(pick ball1 roomb left)",
+    "(pick ball3 roomb right)",
+    "(move roomb roomb)",
+    "(move roomb rooma)",
+    "(drop ball1 rooma left)",
+    "(move rooma rooma)",
+    "(pick ball2 rooma left)",
+    "(move rooma roomb)",
+    "(drop ball2 roomb left)",
+    "(drop ball3 roomb right)",
+    "(pick ball2 roomb right)",
+    "(drop ball2 roomb right)",
+    "(pick ball3 roomb left)",
+    "(move roomb rooma)",
+    "(pick ball1 rooma right)",
+    "(move rooma roomb)",
+    "(drop ball3 roomb left)",
+    "(pick ball3 roomb left)",
+    "(move roomb rooma)",
+    "(drop ball3 rooma left)",
+    "(pick ball4 rooma left)",
+    "(drop ball1 rooma right)",
+    "(move rooma rooma)",
+    "(move rooma rooma)",
+    "(drop ball4 rooma left)",
+    "(pick ball3 rooma left)",
+    "(move rooma rooma)",
+    "(pick ball4 rooma right)",
+    "(move rooma rooma)",
+    "(drop ball4 rooma right)",
+    "(drop ball3 rooma left)",
+    "(pick ball4 rooma right)",
+    "(move rooma rooma)",
+    "(drop ball4 rooma right)"
+  ]
+}

@@ -1,0 +1,6 @@
+(define (problem lamps-h07)
+  (:domain lamps)
+  (:objects m1 m2 - lamp t1 - socket)
+  (:init (fits l1 s1) (fits l1 s2) (fits l2 s1) (fits l2 s2) (fits m1 t1) (fits m2 t1) (fits m2 s2) (plugged l1 s1) (free s2) (free s3) (free t1) (dark l1) (dark l2) (dark l3) (dark l4) (dark m1) (dark m2))
+  (:goal (and (lit m1) (lit l2)))
+)
