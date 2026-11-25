@@ -26,3 +26,4 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["apptainer: needs a host that can run the harness (skipped when the probe fails)"]
