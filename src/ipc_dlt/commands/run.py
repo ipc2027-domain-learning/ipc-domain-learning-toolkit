@@ -12,7 +12,7 @@ from ..run import RunRefused, run as _run
 def _arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("image", type=Path, help="the entry image (.sif)")
     parser.add_argument("bundle", type=Path, help="a bundle written by ipc-dlt generate")
-    parser.add_argument("sub_track", metavar="sub-track", help="noisy, partial or action-only")
+    parser.add_argument("sub_track", metavar="sub-track", help="noisy, partial, action-only or online")
     parser.add_argument("run_dir", metavar="run-dir", type=Path, help="an empty (or new) run directory")
     parser.add_argument("--limits", type=Path, help="a limits.json overriding the defaults")
 
@@ -38,7 +38,7 @@ def summary(record: dict) -> str:
 
 @command(
     "run",
-    help="run an entry image on a bundle's fixed-trace sub-track exactly as the competition will",
+    help="run an entry image on a bundle's sub-track exactly as the competition will",
     arguments=_arguments,
 )
 def run(args: argparse.Namespace):

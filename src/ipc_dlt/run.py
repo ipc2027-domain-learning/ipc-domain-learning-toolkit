@@ -11,6 +11,7 @@ only while the run lasts.
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -23,14 +24,16 @@ from .domain_check import check_domain
 from .host import UNSHARE, probe_host
 from .input_dir import check_input_dir
 from .json_schema import load_object
-from .limits import check_limits, load_limits, write_run_json
-from .subtracks import FIXED_TRACE_SUB_TRACKS
+from .limits import SIMULATOR_PORT, check_limits, load_limits, write_run_json
+from .subtracks import FIXED_TRACE_SUB_TRACKS, ONLINE
 from .supervisor import dir_size, supervise
 from .violations import Violation
 
 FORMAT_VERSION = 1
 INPUT, OUTPUT, SCRATCH = "input", "output", "tmp"
 RESULT_JSON, STDOUT_LOG, STDERR_LOG = "result.json", "stdout.log", "stderr.log"
+SIMULATOR_LOG, START_MARKER = "simulator.jsonl", "started"
+SIMULATOR_START_SECONDS = 60
 
 # Run inside the namespace: bring lo up, then exec the rest of argv.
 _LO_UP_EXEC = r"""
@@ -39,6 +42,29 @@ s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 flags = struct.unpack("16sH", fcntl.ioctl(s, 0x8913, struct.pack("16sH", b"lo", 0))[:18])[1]
 fcntl.ioctl(s, 0x8914, struct.pack("16sH", b"lo", flags | 1))
 os.execvp(sys.argv[1], sys.argv[1:])
+"""
+
+# Online: after lo is up, start the simulator in the namespace and wait until it
+# answers, then touch the marker (the wall clock starts) and exec the entry.
+# argv: marker, timeout, then the simulator command, "--", then the entry command.
+# The simulator stays in the process group; the supervisor kills it when the entry ends.
+_ONLINE_EXEC = _LO_UP_EXEC.rsplit("os.execvp", 1)[0] + r"""
+import subprocess, time
+marker, timeout = sys.argv[1], float(sys.argv[2])
+cut = sys.argv.index("--")
+sim = subprocess.Popen(sys.argv[3:cut], stdout=subprocess.PIPE, text=True)
+url = sim.stdout.readline().strip()
+deadline = time.monotonic() + timeout
+while True:  # connect only: a request would show up in the log
+    try:
+        socket.create_connection(("127.0.0.1", int(url.rsplit(":", 1)[1].strip("/"))), 2).close()
+        break
+    except OSError:
+        if sim.poll() is not None or time.monotonic() > deadline:
+            sys.exit("the simulator did not start")
+        time.sleep(0.05)
+open(marker, "w").close()
+os.execvp(sys.argv[cut + 1], sys.argv[cut + 1:])
 """
 
 
@@ -50,15 +76,27 @@ class RunRefused(Exception):
         super().__init__(message)
 
 
-def launch_argv(image: Path, input_dir: Path, output_dir: Path, scratch_dir: Path) -> list[str]:
-    """The argv the supervisor runs: a loopback-only namespace around Apptainer."""
-    return [
-        *UNSHARE, sys.executable, "-c", _LO_UP_EXEC,
+def launch_argv(
+    image: Path, input_dir: Path, output_dir: Path, scratch_dir: Path,
+    *, simulator: list[str] | None = None, marker: Path | None = None,
+) -> list[str]:
+    """The argv the supervisor runs: a loopback-only namespace around Apptainer.
+
+    With ``simulator`` (its command) the namespace first starts the simulator and
+    touches ``marker`` once it answers, just before the entry's container starts.
+    """
+    entry = [
         "apptainer", "run", "--containall",
         "--bind", f"{input_dir}:/input:ro",
         "--bind", f"{output_dir}:/output:rw",
         "--bind", f"{scratch_dir}:/tmp:rw",
         str(image), "/input", "/output",
+    ]
+    if simulator is None:
+        return [*UNSHARE, sys.executable, "-c", _LO_UP_EXEC, *entry]
+    return [
+        *UNSHARE, sys.executable, "-c", _ONLINE_EXEC,
+        str(marker), str(SIMULATOR_START_SECONDS), *simulator, "--", *entry,
     ]
 
 
@@ -73,6 +111,20 @@ def _sha256(path: Path) -> str:
 def _domain_name(domain_file: Path) -> str | None:
     m = re.search(r"\(\s*domain\s+([^\s()]+)", domain_file.read_text(errors="replace"), re.I)
     return m.group(1) if m else None
+
+
+def _package_path() -> str:
+    """PYTHONPATH that lets the namespace's simulator import this very toolkit."""
+    here = str(Path(__file__).resolve().parent.parent)
+    return os.pathsep.join(p for p in (here, os.environ.get("PYTHONPATH")) if p)
+
+
+def _attempts_used(log: Path) -> int:
+    """Actions the simulator charged: the ``/act`` requests that got a 200."""
+    if not log.is_file():
+        return 0
+    lines = (json.loads(x) for x in log.read_text().splitlines() if x.strip())
+    return sum(1 for x in lines if x.get("endpoint") == "/act" and x.get("status") == 200)
 
 
 def _toolkit_version() -> str:
@@ -91,10 +143,11 @@ def run(image, bundle, sub_track: str, run_dir, limits=None, *, host=None) -> di
     A crash or a hit limit is not a refusal: it is in the record.
     """
     image, bundle, run_dir = Path(image), Path(bundle), Path(run_dir)
-    if sub_track not in FIXED_TRACE_SUB_TRACKS:
+    online = sub_track == ONLINE
+    if not online and sub_track not in FIXED_TRACE_SUB_TRACKS:
         raise RunRefused(
-            f"sub-track {sub_track!r} isn't a fixed-trace sub-track "
-            f"({', '.join(FIXED_TRACE_SUB_TRACKS)})"
+            f"sub-track {sub_track!r} isn't a sub-track the harness runs "
+            f"({', '.join((*FIXED_TRACE_SUB_TRACKS, ONLINE))})"
         )
     if not image.is_file():
         raise RunRefused(f"the image {image} is not a file")
@@ -118,20 +171,41 @@ def run(image, bundle, sub_track: str, run_dir, limits=None, *, host=None) -> di
 
     input_dir, output_dir, scratch = run_dir / INPUT, run_dir / OUTPUT, run_dir / SCRATCH
     shutil.copytree(source, input_dir)
-    write_run_json(input_dir / "run.json", sub_track, limits_file=limits)
+    try:
+        write_run_json(
+            input_dir / "run.json", sub_track, limits_file=limits,
+            generation_file=bundle / "generation.json" if online else None,
+        )
+    except ValueError as e:
+        raise RunRefused(str(e)) from None
     violations = check_input_dir(input_dir)
     if violations:
         raise RunRefused(f"the input directory is invalid: {violations[0].message}", violations)
 
     output_dir.mkdir()
     scratch.mkdir()
+    simulator = marker = None
+    if online:
+        marker = (run_dir / START_MARKER).resolve()
+        simulator = [
+            sys.executable, "-m", "ipc_dlt.simulator", str(bundle.resolve()),
+            "--port", str(SIMULATOR_PORT), "--log", str((run_dir / SIMULATOR_LOG).resolve()),
+        ]
+        if limits is not None:
+            simulator += ["--limits", str(Path(limits).resolve())]
     try:
         outcome = supervise(
-            launch_argv(image.resolve(), input_dir.resolve(), output_dir.resolve(), scratch.resolve()),
+            launch_argv(
+                image.resolve(), input_dir.resolve(), output_dir.resolve(), scratch.resolve(),
+                simulator=simulator, marker=marker,
+            ),
             merged, output_dir, scratch, run_dir / STDOUT_LOG, run_dir / STDERR_LOG,
+            start_marker=marker, env={**os.environ, "PYTHONPATH": _package_path()} if online else None,
         )
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
+        if marker is not None:
+            marker.unlink(missing_ok=True)
 
     model = output_dir / "domain.pddl"
     present = model.is_file() and not model.is_symlink()
@@ -153,5 +227,7 @@ def run(image, bundle, sub_track: str, run_dir, limits=None, *, host=None) -> di
         "model_present": present,
         "violations": codes,
     }
+    if online:
+        record["attempts_used"] = _attempts_used(run_dir / SIMULATOR_LOG)
     canonical_json.write(run_dir / RESULT_JSON, record)
     return record

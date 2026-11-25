@@ -13,7 +13,7 @@ from ipc_dlt.supervisor import TRUNCATION_MARKER, supervise
 MIB = 1024 * 1024
 
 
-def run(tmp_path, code, **limits):
+def run(tmp_path, code, start_marker=None, **limits):
     out, scratch = tmp_path / "out", tmp_path / "scratch"
     out.mkdir()
     scratch.mkdir()
@@ -27,6 +27,7 @@ def run(tmp_path, code, **limits):
         tmp_path / "stderr.log",
         env={**os.environ, "OUT": str(out), "SCRATCH": str(scratch)},
         poll_seconds=0.05,
+        start_marker=start_marker,
     )
     return outcome, out, scratch
 
@@ -153,3 +154,11 @@ def test_temp_file_mid_rename_remains(tmp_path):
 def test_affinity_limited_to_cores(tmp_path, cores):
     run(tmp_path, "import os; print(len(os.sched_getaffinity(0)))", cores=cores)
     assert (tmp_path / "stdout.log").read_text().strip() == str(cores)
+
+
+def test_the_wall_clock_starts_when_the_start_marker_appears(tmp_path):
+    marker = tmp_path / "go"
+    code = f"import time, pathlib; time.sleep(1.5); pathlib.Path({str(marker)!r}).touch(); time.sleep(0.5)"
+    outcome, _, _ = run(tmp_path, code, start_marker=marker, wall_clock_seconds=1)
+    assert outcome.ended_by == "none"
+    assert 0.4 < outcome.wall_seconds < 1.2

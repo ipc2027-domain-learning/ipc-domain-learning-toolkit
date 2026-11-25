@@ -103,8 +103,13 @@ def supervise(
     env: dict[str, str] | None = None,
     cwd: str | PathLike | None = None,
     poll_seconds: float = POLL_SECONDS,
+    start_marker: str | PathLike | None = None,
 ) -> Outcome:
-    """Run ``argv`` under ``limits`` and return how it ended."""
+    """Run ``argv`` under ``limits`` and return how it ended.
+
+    With ``start_marker`` the wall clock starts when that file appears (the
+    launcher touches it just before the entry starts), not at launch.
+    """
     cpus = sorted(os.sched_getaffinity(0))[: max(1, int(limits["cores"]))]
     cap = int(limits["log_cap_mib"] * MIB)
     proc = subprocess.Popen(
@@ -139,12 +144,15 @@ def supervise(
     while proc.poll() is None:
         time.sleep(poll_seconds)
         now = time.monotonic()
+        if start_marker is not None and os.path.exists(start_marker):
+            start, start_marker = now, None
+        waiting = start_marker is not None
         rss = tree_rss(proc.pid)
         tmp_size = dir_size(tmp_dir)
         out_size = dir_size(output_dir)
         peak_rss, peak_tmp = max(peak_rss, rss), max(peak_tmp, tmp_size)
         hit = None
-        if now - start > wall:
+        if not waiting and now - start > wall:
             hit = "wall_clock"
         elif rss > mem_limit:
             hit = "memory"

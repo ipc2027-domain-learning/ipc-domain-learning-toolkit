@@ -31,6 +31,16 @@ for i, x in enumerate(a):
 assert binds["/input"][1] == "ro" and binds["/output"][1] == "rw", binds
 assert a[-3:] == [a[-3], "/input", "/output"]
 mode = os.environ.get("FAKE_MODE", "null")
+if mode == "online":
+    import json, urllib.request
+    url = json.load(open(binds["/input"][0] + "/run.json"))["simulator_url"]
+    def post(path, body):
+        req = urllib.request.Request(url + path, json.dumps(body).encode(), method="POST")
+        return urllib.request.urlopen(req).read()
+    post("reset", {{"problem": "p01"}})
+    post("act", {{"action": "(move rooma roomb)"}})
+    post("act", {{"action": "(move rooma roomb)"}})
+    mode = "null"
 if mode == "null":
     shutil.copy(binds["/input"][0] + "/domain.pddl", binds["/output"][0] + "/domain.pddl")
 elif mode == "bad":
@@ -93,10 +103,9 @@ def test_an_invalid_input_dir_is_refused(tmp_path, bundle_dir, fake_apptainer):
     assert e.value.violations
 
 
-def test_online_and_unknown_sub_tracks_are_refused(tmp_path, bundle_dir, fake_apptainer):
-    for sub in ("online", "bogus"):
-        with pytest.raises(RunRefused):
-            run(fake_apptainer, bundle_dir, sub, tmp_path / sub, host=FakeHost())
+def test_an_unknown_sub_track_is_refused(tmp_path, bundle_dir, fake_apptainer):
+    with pytest.raises(RunRefused):
+        run(fake_apptainer, bundle_dir, "bogus", tmp_path / "bogus", host=FakeHost())
 
 
 def test_a_missing_image_is_refused(tmp_path, bundle_dir):
@@ -154,6 +163,29 @@ def test_a_model_that_breaks_the_shell_gets_violation_codes(tmp_path, bundle_dir
                  limits=fast_limits(tmp_path), host=FakeHost())
     assert record["model_present"] is True
     assert record["violations"] and all(isinstance(c, str) for c in record["violations"])
+
+
+# Online -------------------------------------------------------------------------------------
+
+PRACTICE = Path(__file__).resolve().parent.parent / "practice" / "bundles" / "gripper"
+
+
+def test_an_online_run_serves_the_simulator_and_records_attempts(tmp_path, fake_apptainer, monkeypatch):
+    monkeypatch.setenv("FAKE_MODE", "online")
+    d = tmp_path / "r"
+    record = run(fake_apptainer, PRACTICE, "online", d, limits=fast_limits(tmp_path), host=FakeHost())
+    assert record["ended_by"] == "none" and record["exit_code"] == 0
+    assert record["model_present"] is True
+    assert record["attempts_used"] == 2
+    log = [json.loads(line) for line in (d / "simulator.jsonl").read_text().splitlines()]
+    assert log[0] == {"format_version": 1}
+    assert [line["endpoint"] for line in log[1:]] == ["/reset", "/act", "/act"]
+    assert json.loads((d / "result.json").read_text()) == record
+
+
+def test_a_fixed_trace_record_has_no_attempts(tmp_path, bundle_dir, fake_apptainer):
+    record = run(fake_apptainer, bundle_dir, "noisy", tmp_path / "r", limits=fast_limits(tmp_path), host=FakeHost())
+    assert "attempts_used" not in record
 
 
 # CLI ----------------------------------------------------------------------------------------
@@ -219,3 +251,45 @@ def test_a_fixed_trace_entry_cannot_reach_the_network(tmp_path, bundle_dir):
     d = tmp_path / "r"
     run(image, bundle_dir, "noisy", d)
     assert (d / "output" / "net.txt").read_text().strip() == "blocked"
+
+
+ONLINE_RECIPE = """Bootstrap: docker
+From: debian:bookworm-slim
+
+%labels
+    Name nettest
+    Authors t
+    Description reaches the simulator and nothing else.
+    License MIT
+
+%runscript
+    cp "$1/domain.pddl" "$2/domain.pddl"
+    probe() { if bash -c "exec 3<>/dev/tcp/$1/$2" 2>/dev/null; then echo reached; else echo blocked; fi; }
+    { probe 127.0.0.1 8765; probe 127.0.0.1 8766; probe 1.1.1.1 53; } > "$2/net.txt"
+"""
+
+
+@pytest.mark.apptainer
+@pytest.mark.skipif(shutil.which("apptainer") is None, reason="needs Apptainer")
+def test_an_online_entry_reaches_the_simulator_and_nothing_else(tmp_path):
+    recipe = tmp_path / "Apptainer.nettest.online"
+    recipe.write_text(ONLINE_RECIPE)
+    image = build_image(recipe)
+    d = tmp_path / "r"
+    run(image, PRACTICE, "online", d)
+    assert (d / "output" / "net.txt").read_text().split() == ["reached", "blocked", "blocked"]
+
+
+@pytest.mark.apptainer
+@pytest.mark.skipif(shutil.which("apptainer") is None, reason="needs Apptainer")
+def test_the_null_entry_runs_in_online(tmp_path):
+    work = tmp_path / "entry"
+    shutil.copytree(NULL_ENTRY, work)
+    image = build_image(work / "Apptainer.null.online")
+    d = tmp_path / "r"
+    r = ipc_dlt("run", image, PRACTICE, "online", d, "--json")
+    assert r.returncode == 0, r.stderr + r.stdout
+    record = json.loads(r.stdout)
+    assert record["ended_by"] == "none" and record["model_present"] is True
+    assert (d / "simulator.jsonl").is_file()
+    assert record["attempts_used"] == 0
