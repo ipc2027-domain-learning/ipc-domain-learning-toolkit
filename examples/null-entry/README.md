@@ -18,6 +18,6 @@ To make it yours:
 
 The `%files` path (`run.sh`) is relative to the recipe's directory, which is where `ipc-dlt build` runs Apptainer. Build with `ipc-dlt build Apptainer.<shortname>.<subtrack>`.
 
-The base image is `debian:bookworm-slim`, with nothing added. The Online recipe doesn't call the simulator yet.
+The base image is `debian:bookworm-slim`, with nothing added. The Online recipe doesn't call the simulator; see `../online-explorer/` for an entry that does.
 
 See "Packaging and testing your entry" in the toolkit README for building, running and checking the images.
