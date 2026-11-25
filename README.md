@@ -105,47 +105,68 @@ for v in check_domain(Path("out/domain.pddl"), Path("input/domain.pddl")):
 
 ## Packaging and testing your entry
 
-_Provisional: these steps will be replaced by `ipc-dlt build` and `ipc-dlt run`._
+`examples/null-entry/` is a complete entry for every sub-track that outputs a copy of the shell, and `examples/online-explorer/` shows the Python simulator client. Start from one of them. These steps need Linux, [Apptainer](https://apptainer.org/) 1.x and unprivileged user namespaces; run them from the toolkit's root.
 
-`examples/null-entry/` is a complete entry for every sub-track that outputs a copy of the shell. Start from it. These steps need [Apptainer](https://apptainer.org/) 1.x and are run from the toolkit's root.
+Check that your machine can run the harness:
 
-Build an image from a recipe:
+```
+ipc-dlt check-host
+```
+
+It checks Apptainer, a user+network namespace, loopback and free space in `/tmp` and the working directory, and names the setting to change when one fails. On Ubuntu 24.04 the AppArmor user-namespace restriction usually has to be lifted first: `sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0` (or add an AppArmor profile for `unshare`).
+
+Build an image from a recipe. `build` checks the recipe, then runs Apptainer from the recipe's directory, so `%files` paths are relative to it:
 
 ```
 ipc-dlt build examples/null-entry/Apptainer.null.partial -o null.partial.sif
 ```
 
-Make an input directory. A practice dataset plus a `run.json` is one (see "What your entry receives" above; Online also needs `action_budget` and `simulator_url`):
+Run it exactly as the competition will, on a generated bundle's sub-track (a practice bundle is one). The run directory must be empty or new:
 
 ```
-mkdir -p try/out
-cp -r practice/bundles/blocksworld/partial try/in
-cat > try/in/run.json <<'JSON'
+ipc-dlt run null.partial.sif practice/bundles/blocksworld partial try/
+```
+
+The harness copies the sub-track to `try/input/`, writes `run.json`, and runs the image in a fresh container with `input/` read-only at `/input`, `output/` at `/output`, a private `/tmp` with its own quota (`tmp_quota_mib`) and no network. It prints how the run ended, wall time, peak memory, whether a model was left and its violations. The run directory keeps `input/`, `output/`, `stdout.log`, `stderr.log`, `result.json` and, in Online, `simulator.jsonl`; `--json` prints the run record instead. Your runscript must `exec` the learner (or forward signals), or the SIGTERM at a limit never reaches it.
+
+By default the run uses the competition limits. A `run.json` written by the harness looks like this (Online adds `action_budget` and `simulator_url`):
+
+```json
 {
   "format_version": 1,
-  "wall_clock_seconds": 3600,
-  "memory_mib": 8192,
-  "cores": 4,
-  "sigterm_grace_seconds": 30,
-  "output_quota_mib": 100,
-  "log_cap_mib": 10
+  "wall_clock_seconds": 86400,
+  "memory_mib": 16384,
+  "cores": 1,
+  "sigterm_grace_seconds": 60,
+  "output_quota_mib": 64,
+  "tmp_quota_mib": 8192,
+  "log_cap_mib": 50
 }
-JSON
-ipc-dlt check-input try/in
 ```
 
-Run it the way the competition will: a fresh container, the input read-only and no network (the fixed-trace sub-tracks have none):
-
-```
-cd try
-apptainer run --containall --net --network none --bind in:/in:ro,out:/out ../null.partial.sif /in /out
-```
+To test with other limits, say a short wall clock, pass `--limits limits.json`, whose keys are all optional (for example `{"wall_clock_seconds": 600}`).
 
 Check the model it wrote:
 
 ```
-ipc-dlt check-domain out/domain.pddl in/domain.pddl
+ipc-dlt check-domain try/output/domain.pddl try/input/domain.pddl
 ```
+
+For Online, `ipc-dlt run` starts the simulator for you. To develop against it without the harness, serve a bundle yourself and point your learner at `http://127.0.0.1:8765/`:
+
+```
+ipc-dlt simulator practice/bundles/gripper --port 8765 --log sim.jsonl
+```
+
+### The contest server's acceptance suite
+
+The same harness runs the competition, and `pytest -m apptainer` is its acceptance suite: it builds and runs the example entries end to end. On the contest server, run `ipc-dlt check-host` and then the suite before the first dry run:
+
+```
+.venv/bin/pytest -m apptainer
+```
+
+Tests marked `apptainer` skip when Apptainer is missing, so a skip is not a pass on the server.
 
 ## For organizers
 
