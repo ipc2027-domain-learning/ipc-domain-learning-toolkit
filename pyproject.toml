@@ -26,3 +26,4 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["apptainer: needs a working Apptainer install (tests skip when it is missing)"]

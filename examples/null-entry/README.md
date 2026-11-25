@@ -16,7 +16,7 @@ To make it yours:
 2. Set the `Name`, `Authors`, `Description` and `License` labels in each recipe.
 3. Replace `run.sh` with your learner, and install what it needs in a `%post` section. Keep writing `domain.pddl` the same way: to a temporary file in the output directory, then renamed over `domain.pddl`, so the file is never half-written.
 
-The `%files` path (`examples/null-entry/run.sh`) is relative to the directory you run `apptainer build` from. Change it if you build from somewhere else.
+The `%files` path (`run.sh`) is relative to the recipe's directory, which is where `ipc-dlt build` runs Apptainer. Build with `ipc-dlt build Apptainer.<shortname>.<subtrack>`.
 
 The base image is `debian:bookworm-slim`, with nothing added. The Online recipe doesn't call the simulator yet.
 

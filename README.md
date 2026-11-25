@@ -112,7 +112,7 @@ _Provisional: these steps will be replaced by `ipc-dlt build` and `ipc-dlt run`.
 Build an image from a recipe:
 
 ```
-apptainer build null.partial.sif examples/null-entry/Apptainer.null.partial
+ipc-dlt build examples/null-entry/Apptainer.null.partial -o null.partial.sif
 ```
 
 Make an input directory. A practice dataset plus a `run.json` is one (see "What your entry receives" above; Online also needs `action_budget` and `simulator_url`):
