@@ -2,7 +2,7 @@ Bootstrap: docker
 From: debian:bookworm-slim
 
 %files
-    examples/null-entry/run.sh /opt/entry/run.sh
+    run.sh /opt/entry/run.sh
 
 %labels
     Name null
