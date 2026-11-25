@@ -123,3 +123,8 @@ def test_recipe_without_runscript_or_labels_reports_their_codes(tmp_path):
     assert result.returncode == 1
     codes = [v["code"] for v in json.loads(result.stdout)["violations"]]
     assert codes == ["missing-label"] * 4 + ["missing-runscript"]
+
+
+def test_simulator_is_listed_in_help():
+    assert "simulator" in ipc_dlt("--help").stdout
+    assert "--limits" in ipc_dlt("simulator", "--help").stdout
