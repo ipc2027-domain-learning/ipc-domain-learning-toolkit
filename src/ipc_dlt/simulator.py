@@ -10,8 +10,10 @@ budget counter covers the whole run. Run as ``python -m ipc_dlt.simulator``.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
+import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
@@ -36,6 +38,49 @@ class _Refusal(Exception):
 
 def _malformed(message: str) -> _Refusal:
     return _Refusal(400, "malformed", message)
+
+
+EXCERPT_BYTES = 1024
+
+
+class RequestLog:
+    """The JSON Lines request log: a header, then one line per request."""
+
+    def __init__(self, path: Path):
+        self._file = open(path, "w", encoding="utf-8")
+        self._start = time.monotonic()
+        self._seq = 0
+        self._write({"format_version": FORMAT_VERSION})
+
+    def record(self, endpoint, raw, request, status, result, simulator) -> None:
+        self._seq += 1
+        line = {
+            "seq": self._seq,
+            "t": round(time.monotonic() - self._start, 3),
+            "endpoint": endpoint,
+        }
+        if request is not None:
+            line["request"] = request
+        else:
+            line["request_excerpt"] = raw[:EXCERPT_BYTES].decode("utf-8", "replace")
+        atoms = simulator.rendered_state()
+        line |= {
+            "status": status,
+            "result": result,
+            "budget_remaining": simulator.budget,
+            "state_hash": state_hash(atoms),
+            "state_atoms": len(atoms),
+        }
+        self._write(line)
+
+    def _write(self, line: dict) -> None:
+        self._file.write(json.dumps(line) + "\n")
+        self._file.flush()
+
+
+def state_hash(atoms: list[str]) -> str:
+    """SHA-256 of the sorted atoms, one per line, UTF-8."""
+    return hashlib.sha256("\n".join(sorted(atoms)).encode()).hexdigest()
 
 
 class Simulator:
@@ -81,6 +126,9 @@ class Simulator:
             "budget_remaining": self.budget,
         }
 
+    def rendered_state(self) -> list[str]:
+        return self._render(self.state)
+
     def _ground(self, action: object):
         """Parse and ground ``action``; anything malformed is refused, free of charge."""
         if not isinstance(action, str):
@@ -112,16 +160,24 @@ class Simulator:
         )
 
 
-def _handler(simulator: Simulator):
+def _handler(simulator: Simulator, log: RequestLog | None = None):
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
 
         def do_POST(self):
+            length = int(self.headers.get("Content-Length") or 0)
+            raw = self.rfile.read(length)
+            request = None
             try:
-                status, body = 200, self._dispatch()
+                request = self._parse(raw)
+                body = self._dispatch(request)
+                status, result = 200, self._result(body)
                 body = {"format_version": FORMAT_VERSION, **body}
             except _Refusal as e:
-                status, body = e.status, {"error": e.error, "message": e.message}
+                status, result = e.status, e.error
+                body = {"error": e.error, "message": e.message}
+            if log:
+                log.record(self.path, raw, request, status, result, simulator)
             data = json.dumps(body).encode()
             self.send_response(status)
             self.send_header("Content-Type", "application/json")
@@ -129,15 +185,20 @@ def _handler(simulator: Simulator):
             self.end_headers()
             self.wfile.write(data)
 
-        def _dispatch(self) -> dict:
-            length = int(self.headers.get("Content-Length") or 0)
-            raw = self.rfile.read(length)
+        def _parse(self, raw: bytes):
             if self.path not in ("/reset", "/act"):
                 raise _Refusal(404, "malformed", f"no such endpoint {self.path}")
             try:
-                request = json.loads(raw)
+                return json.loads(raw)
             except ValueError:
                 raise _malformed("the body is not JSON") from None
+
+        def _result(self, body: dict) -> str:
+            if self.path == "/reset":
+                return "reset"
+            return "applied" if body["applied"] else "inapplicable"
+
+        def _dispatch(self, request) -> dict:
             key = "problem" if self.path == "/reset" else "action"
             if not isinstance(request, dict) or key not in request:
                 raise _malformed(f"the body must be an object with {key!r}")
@@ -165,6 +226,9 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         help=f"port on 127.0.0.1 (default {SIMULATOR_PORT}, 0 picks a free one)",
     )
     parser.add_argument(
+        "--log", type=Path, help="write the request log (JSON Lines) to this file"
+    )
+    parser.add_argument(
         "--limits", type=Path, help="a limits.json whose action_budget overrides the bundle's"
     )
 
@@ -172,7 +236,10 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
 def run(args: argparse.Namespace) -> int:
     budget = load_limits(args.limits).get("action_budget") if args.limits else None
     simulator = Simulator(args.bundle, budget)
-    server = HTTPServer(("127.0.0.1", args.port), _handler(simulator))
+    server = HTTPServer(
+        ("127.0.0.1", args.port),
+        _handler(simulator, RequestLog(args.log) if args.log else None),
+    )
     print(f"http://127.0.0.1:{server.server_port}/", flush=True)
     try:
         server.serve_forever()

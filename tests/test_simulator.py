@@ -191,3 +191,56 @@ def test_client_imports_only_the_standard_library():
             assert node.level == 0, "relative import"
             modules.add(node.module.split(".")[0])
     assert modules <= set(sys.stdlib_module_names)
+
+
+def state_hash(atoms):
+    import hashlib
+
+    return hashlib.sha256("\n".join(sorted(atoms)).encode()).hexdigest()
+
+
+def read_log(path):
+    return [json.loads(line) for line in Path(path).read_text().splitlines()]
+
+
+def test_request_log(tmp_path):
+    import urllib.error
+    import urllib.request
+
+    log = tmp_path / "sim.jsonl"
+    proc, url = start_server("--log", str(log))
+    try:
+        sim = Simulator(url)
+        reset = sim.reset("p01")
+        moved = sim.act("(move rooma roomb)")
+        sim.act("(move rooma roomb)")  # inapplicable now
+        with pytest.raises(Malformed):
+            sim.act("(fly)")
+        junk = b"x" * 3000
+        with pytest.raises(urllib.error.HTTPError):
+            urllib.request.urlopen(
+                urllib.request.Request(url + "act", data=junk, method="POST")
+            )
+    finally:
+        proc.terminate()
+        proc.wait()
+    header, *lines = read_log(log)
+    assert header == {"format_version": 1}
+    assert [line["seq"] for line in lines] == [1, 2, 3, 4, 5]
+    assert all(line["t"] >= 0 for line in lines)
+    assert lines[0]["endpoint"] == "/reset"
+    assert lines[0]["request"] == {"problem": "p01"}
+    assert (lines[0]["status"], lines[0]["result"]) == (200, "reset")
+    assert lines[0]["budget_remaining"] == reset.budget_remaining
+    assert lines[0]["state_hash"] == state_hash(reset.state)
+    assert lines[0]["state_atoms"] == len(reset.state)
+    assert lines[1]["request"] == {"action": "(move rooma roomb)"}
+    assert lines[1]["result"] == "applied"
+    assert lines[1]["state_hash"] == state_hash(moved.state)
+    assert lines[2]["result"] == "inapplicable"
+    assert lines[2]["state_hash"] == state_hash(moved.state)
+    assert (lines[3]["status"], lines[3]["result"]) == (400, "malformed")
+    assert lines[3]["budget_remaining"] == moved.budget_remaining - 1
+    assert "request" not in lines[4]
+    assert lines[4]["request_excerpt"] == "x" * 1024
+    assert lines[4]["status"] == 400
