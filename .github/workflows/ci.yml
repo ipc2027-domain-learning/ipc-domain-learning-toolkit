@@ -10,6 +10,8 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -e '.[test]'
+      - name: Allow unprivileged user namespaces (the harness runs entries in one)
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Test suite
         run: pytest -q
       - name: Practice domains
