@@ -23,6 +23,7 @@ RUN = {
     "cores": 1,
     "sigterm_grace_seconds": 30,
     "output_quota_mib": 100,
+    "tmp_quota_mib": 200,
     "log_cap_mib": 10,
 }
 

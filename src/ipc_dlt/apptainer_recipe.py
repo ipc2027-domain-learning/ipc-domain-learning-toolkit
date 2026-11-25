@@ -20,8 +20,13 @@ CODES = {
     "invalid-shortname": "the shortname doesn't match [a-z0-9]+(-[a-z0-9]+)*",
     "shortname-too-long": "the shortname has more than 32 characters",
     "unknown-sub-track": "the sub-track isn't online, partial, noisy or action-only",
+    "missing-label": "a required label (Name, Authors, Description, License) isn't set",
+    "empty-label": "a required label is set to nothing",
+    "missing-runscript": "the recipe has no %runscript section",
 }
-"""Every violation code ``check_recipe_name`` can emit."""
+"""Every violation code ``check_recipe_name`` and ``check_recipe_text`` can emit."""
+
+REQUIRED_LABELS = ("Name", "Authors", "Description", "License")
 
 
 def check_recipe_name(name: str) -> list[Violation]:
@@ -63,5 +68,46 @@ def check_recipe_name(name: str) -> list[Violation]:
                 "unknown-sub-track",
                 f"sub-track {sub_track!r} is not one of {', '.join(SUB_TRACKS)}",
             )
+        )
+    return violations
+
+
+def _sections(text: str) -> dict[str, list[str]]:
+    sections: dict[str, list[str]] = {}
+    current = None
+    for line in text.splitlines():
+        if line.startswith("%"):
+            current = line[1:].split()[0] if line[1:].split() else ""
+            sections.setdefault(current, [])
+        elif current is not None:
+            sections[current].append(line)
+    return sections
+
+
+def check_recipe_text(text: str) -> list[Violation]:
+    """Check a recipe's ``%labels`` and ``%runscript``.
+
+    ``Name``, ``Authors``, ``Description`` and ``License`` must each be set to
+    something, and the recipe needs a ``%runscript`` section.
+    """
+    sections = _sections(text)
+    labels: dict[str, str] = {}
+    for line in sections.get("labels", []):
+        key, _, value = line.strip().partition(" ")
+        if key:
+            labels.setdefault(key, value.strip())
+    violations = []
+    for label in REQUIRED_LABELS:
+        if label not in labels:
+            violations.append(
+                Violation("missing-label", f"the recipe does not set the label {label}")
+            )
+        elif not labels[label]:
+            violations.append(
+                Violation("empty-label", f"the label {label} is empty")
+            )
+    if "runscript" not in sections:
+        violations.append(
+            Violation("missing-runscript", "the recipe has no %runscript section")
         )
     return violations

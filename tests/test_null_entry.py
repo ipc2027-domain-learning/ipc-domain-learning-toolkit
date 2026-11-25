@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 
 from ipc_dlt import check_recipe_name
+from ipc_dlt.apptainer_recipe import check_recipe_text
 
 NULL_ENTRY = Path(__file__).resolve().parent.parent / "examples" / "null-entry"
 SUB_TRACKS = ("online", "partial", "noisy", "action-only")
@@ -37,3 +38,8 @@ def test_recipe_names_pass_check_recipe_name():
 def test_each_recipe_declares_the_four_labels():
     for recipe in recipes():
         assert REQUIRED_LABELS <= labels(recipe), recipe.name
+
+
+def test_recipes_pass_check_recipe_text():
+    for recipe in recipes():
+        assert check_recipe_text(recipe.read_text()) == [], recipe.name

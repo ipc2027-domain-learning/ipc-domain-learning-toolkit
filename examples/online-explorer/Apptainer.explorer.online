@@ -1,0 +1,21 @@
+Bootstrap: docker
+From: debian:bookworm-slim
+
+%files
+    run.sh /opt/entry/run.sh
+    explorer.py /opt/entry/explorer.py
+    simulator_client.py /opt/entry/simulator_client.py
+
+%post
+    apt-get update
+    apt-get install -y --no-install-recommends python3
+    rm -rf /var/lib/apt/lists/*
+
+%labels
+    Name explorer
+    Authors IPC 2027 Domain Learning Track organizers
+    Description Online explorer: a template for using the simulator client. It acts at random and outputs the domain shell.
+    License MIT
+
+%runscript
+    exec /opt/entry/run.sh "$@"

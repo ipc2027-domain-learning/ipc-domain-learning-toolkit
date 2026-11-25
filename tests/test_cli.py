@@ -14,9 +14,23 @@ def ipc_dlt(*args, cwd=None):
     )
 
 
+VALID_RECIPE = """Bootstrap: docker
+From: ubuntu:24.04
+
+%labels
+    Name mine
+    Authors A. Person
+    Description A learner.
+    License MIT
+
+%runscript
+    exec /opt/run.sh "$@"
+"""
+
+
 def recipe(tmp_path, name):
     path = tmp_path / name
-    path.write_text("Bootstrap: docker\nFrom: ubuntu:24.04\n")
+    path.write_text(VALID_RECIPE)
     return path
 
 
@@ -100,3 +114,17 @@ def test_shell_usage_errors_exit_2(tmp_path):
     path.write_text(SHELL_REFERENCE)
     assert ipc_dlt("shell", path, "gpu").returncode == 2
     assert ipc_dlt("shell", tmp_path / "missing.pddl", "noisy").returncode == 2
+
+
+def test_recipe_without_runscript_or_labels_reports_their_codes(tmp_path):
+    path = tmp_path / "Apptainer.mine.online"
+    path.write_text("Bootstrap: docker\nFrom: ubuntu:24.04\n")
+    result = ipc_dlt("check-recipe", "--json", path)
+    assert result.returncode == 1
+    codes = [v["code"] for v in json.loads(result.stdout)["violations"]]
+    assert codes == ["missing-label"] * 4 + ["missing-runscript"]
+
+
+def test_simulator_is_listed_in_help():
+    assert "simulator" in ipc_dlt("--help").stdout
+    assert "--limits" in ipc_dlt("simulator", "--help").stdout

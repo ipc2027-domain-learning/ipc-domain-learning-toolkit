@@ -2,7 +2,7 @@
 
 The keys, in this order and no others: ``format_version`` (1),
 ``wall_clock_seconds``, ``memory_mib``, ``cores``, ``sigterm_grace_seconds``,
-``output_quota_mib`` and ``log_cap_mib``; Online adds ``action_budget`` and
+``output_quota_mib``, ``tmp_quota_mib`` and ``log_cap_mib``; Online adds ``action_budget`` and
 ``simulator_url``. Every limit is a positive integer, and ``simulator_url`` is
 a plain ``http`` URL on the loopback interface. The file is written
 canonically (see ``canonical_json``). ``run.json`` doesn't name its
@@ -27,6 +27,7 @@ LIMIT_KEYS = (
     "cores",
     "sigterm_grace_seconds",
     "output_quota_mib",
+    "tmp_quota_mib",
     "log_cap_mib",
 )
 ONLINE_KEYS = ("action_budget", "simulator_url")
