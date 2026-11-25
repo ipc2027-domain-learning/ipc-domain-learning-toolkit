@@ -24,6 +24,7 @@ FIXED = {
     "cores": 4,
     "sigterm_grace_seconds": 30,
     "output_quota_mib": 100,
+    "tmp_quota_mib": 200,
     "log_cap_mib": 10,
 }
 ONLINE = dict(FIXED, action_budget=10000, simulator_url="http://127.0.0.1:8080")
@@ -76,6 +77,7 @@ LIMITS = (
     "cores",
     "sigterm_grace_seconds",
     "output_quota_mib",
+    "tmp_quota_mib",
     "log_cap_mib",
     "action_budget",
 )
@@ -141,3 +143,11 @@ def test_every_code_emitted_is_listed_in_codes():
         "invalid-limit", "invalid-simulator-url",
     ):
         assert code in CODES, code
+
+
+def test_tmp_quota_is_required_and_sits_after_the_output_quota(tmp_path):
+    data = {k: v for k, v in FIXED.items() if k != "tmp_quota_mib"}
+    assert codes(tmp_path, data) == ["missing-key"]
+    keys = list(FIXED)
+    keys[-2], keys[-1] = keys[-1], keys[-2]
+    assert codes(tmp_path, {k: FIXED[k] for k in keys}) == ["key-order"]
