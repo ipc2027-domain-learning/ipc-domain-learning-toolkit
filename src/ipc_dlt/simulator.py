@@ -165,25 +165,40 @@ def _handler(simulator: Simulator, log: RequestLog | None = None):
         protocol_version = "HTTP/1.1"
 
         def do_POST(self):
-            length = int(self.headers.get("Content-Length") or 0)
-            raw = self.rfile.read(length)
-            request = None
+            raw, parsed, request = b"", False, None
             try:
-                request = self._parse(raw)
+                raw = self.rfile.read(self._length())
+                request, parsed = self._parse(raw), True
                 body = self._dispatch(request)
                 status, result = 200, self._result(body)
                 body = {"format_version": FORMAT_VERSION, **body}
             except _Refusal as e:
                 status, result = e.status, e.error
                 body = {"error": e.error, "message": e.message}
+            except Exception as e:  # always answer, in JSON
+                status, result = 500, "internal"
+                body = {"error": "internal", "message": f"{type(e).__name__}: {e}"}
             if log:
-                log.record(self.path, raw, request, status, result, simulator)
+                log.record(
+                    self.path, raw, request if parsed and request is not None else None,
+                    status, result, simulator,
+                )
             data = json.dumps(body).encode()
             self.send_response(status)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
             self.wfile.write(data)
+
+        def _length(self) -> int:
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                length = -1
+            if length < 0:
+                self.close_connection = True  # the body's extent is unknown
+                raise _malformed("Content-Length is not a non-negative integer")
+            return length
 
         def _parse(self, raw: bytes):
             if self.path not in ("/reset", "/act"):

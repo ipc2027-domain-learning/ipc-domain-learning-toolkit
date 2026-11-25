@@ -13,10 +13,13 @@ from .generation import (
     regenerate_check,
 )
 from .heldout import check_heldout
+from .host import probe_host
 from .initial_states import check_initial_states
 from .input_dir import check_input_dir
+from .limits import check_limits
 from .apptainer_build import build
 from .apptainer_recipe import check_recipe_name, check_recipe_text
+from .run import run
 from .run_json import check_run_json
 from .shell import ShellError, shell
 from .traces import check_trace
@@ -34,6 +37,7 @@ __all__ = [
     "check_heldout",
     "check_initial_states",
     "check_input_dir",
+    "check_limits",
     "build",
     "check_recipe_name",
     "check_recipe_text",
@@ -42,7 +46,9 @@ __all__ = [
     "generate",
     "new_seed",
     "plan",
+    "probe_host",
     "read_seed",
     "regenerate_check",
+    "run",
     "shell",
 ]

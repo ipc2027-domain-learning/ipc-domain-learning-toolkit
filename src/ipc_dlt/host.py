@@ -24,12 +24,15 @@ USERNS_FIX = (
     "kernel.apparmor_restrict_unprivileged_userns=0 (or add an AppArmor profile for unshare)"
 )
 
-# Run inside the namespace: bring lo up, then connect to a server on it.
-LOOPBACK_SCRIPT = r"""
+# Run inside the namespace to bring lo up; shared with ``run``.
+LO_UP_SCRIPT = r"""
 import fcntl, socket, struct
 s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 flags = struct.unpack("16sH", fcntl.ioctl(s, 0x8913, struct.pack("16sH", b"lo", 0))[:18])[1]
 fcntl.ioctl(s, 0x8914, struct.pack("16sH", b"lo", flags | 1))
+"""
+# ... then connect to a server on it.
+LOOPBACK_SCRIPT = LO_UP_SCRIPT + r"""
 srv = socket.socket(); srv.bind(("127.0.0.1", 0)); srv.listen(1)
 cli = socket.create_connection(srv.getsockname(), timeout=5)
 conn, _ = srv.accept(); cli.sendall(b"x"); assert conn.recv(1) == b"x"

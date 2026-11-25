@@ -16,6 +16,7 @@ import threading
 import time
 from dataclasses import dataclass
 from os import PathLike
+from pathlib import Path
 
 MIB = 1024 * 1024
 POLL_SECONDS = 0.5
@@ -46,8 +47,11 @@ def dir_size(path: str | PathLike) -> int:
     return total
 
 
-def tree_rss(root_pid: int) -> int:
-    """Resident bytes of ``root_pid`` and all its descendants, from ``/proc``."""
+def tree_rss(root_pid: int, exclude: frozenset[int] = frozenset()) -> int:
+    """Resident bytes of ``root_pid`` and all its descendants, from ``/proc``.
+
+    The processes in ``exclude`` and their descendants are left out.
+    """
     children: dict[int, list[int]] = {}
     rss: dict[int, int] = {}
     for entry in os.listdir("/proc"):
@@ -66,6 +70,8 @@ def tree_rss(root_pid: int) -> int:
     total, todo = 0, [root_pid]
     while todo:
         pid = todo.pop()
+        if pid in exclude:
+            continue
         total += rss.get(pid, 0)
         todo += children.get(pid, [])
     return total
@@ -83,6 +89,13 @@ def _pump(fd: int, path, cap: int) -> None:
             if len(chunk) > room and not truncated:
                 out.write(TRUNCATION_MARKER)
                 truncated = True
+
+
+def _excluded(pid_file) -> frozenset[int]:
+    try:
+        return frozenset({int(Path(pid_file).read_text())}) if pid_file else frozenset()
+    except (OSError, ValueError):
+        return frozenset()
 
 
 def _killpg(pgid: int, sig: int) -> None:
@@ -104,11 +117,13 @@ def supervise(
     cwd: str | PathLike | None = None,
     poll_seconds: float = POLL_SECONDS,
     start_marker: str | PathLike | None = None,
+    exclude_pid_file: str | PathLike | None = None,
 ) -> Outcome:
     """Run ``argv`` under ``limits`` and return how it ended.
 
     With ``start_marker`` the wall clock starts when that file appears (the
-    launcher touches it just before the entry starts), not at launch.
+    launcher touches it just before the entry starts), not at launch. With ``exclude_pid_file``, the process whose pid that file holds
+    (and its subtree) doesn't count toward the memory limit.
     """
     cpus = sorted(os.sched_getaffinity(0))[: max(1, int(limits["cores"]))]
     cap = int(limits["log_cap_mib"] * MIB)
@@ -147,7 +162,7 @@ def supervise(
         if start_marker is not None and os.path.exists(start_marker):
             start, start_marker = now, None
         waiting = start_marker is not None
-        rss = tree_rss(proc.pid)
+        rss = tree_rss(proc.pid, _excluded(exclude_pid_file))
         tmp_size = dir_size(tmp_dir)
         out_size = dir_size(output_dir)
         peak_rss, peak_tmp = max(peak_rss, rss), max(peak_tmp, tmp_size)

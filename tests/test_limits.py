@@ -110,3 +110,10 @@ def test_writer_ignores_a_budget_outside_online(tmp_path):
     write_run_json(out, "noisy", limits_file=write(tmp_path, {"action_budget": 5}))
     assert "action_budget" not in json.loads(out.read_text())
     assert check_run_json(out, "noisy") == []
+
+
+def test_invalid_limit_is_a_documented_code_matching_run_json():
+    from ipc_dlt import run_json
+
+    assert limits.CODES["invalid-limit"] == run_json.CODES["invalid-limit"]
+    assert all(limits.CODES.values())

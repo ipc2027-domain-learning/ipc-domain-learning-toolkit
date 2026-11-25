@@ -97,3 +97,12 @@ def test_null_entry_recipes_build_from_their_own_directory(tmp_path):
         image = build(r)
         assert image == work / (r.name.removeprefix("Apptainer.") + ".sif")
         assert image.is_file()
+
+
+def test_relative_recipe_and_image_paths_are_made_absolute(tmp_path, calls, monkeypatch):
+    recipe(tmp_path)
+    monkeypatch.chdir(tmp_path)
+    image = build(Path("Apptainer.mine.partial"), Path("out.sif"))
+    (cmd, kwargs), = calls
+    assert cmd[-2:] == [str(tmp_path / "out.sif"), str(tmp_path / "Apptainer.mine.partial")]
+    assert image == tmp_path / "out.sif"

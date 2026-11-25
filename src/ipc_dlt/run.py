@@ -21,7 +21,7 @@ from pathlib import Path
 
 from . import canonical_json
 from .domain_check import check_domain
-from .host import UNSHARE, probe_host
+from .host import LO_UP_SCRIPT, UNSHARE, probe_host
 from .input_dir import check_input_dir
 from .json_schema import load_object
 from .limits import SIMULATOR_PORT, check_limits, load_limits, write_run_json
@@ -32,32 +32,26 @@ from .violations import Violation
 FORMAT_VERSION = 1
 INPUT, OUTPUT, SCRATCH = "input", "output", "tmp"
 RESULT_JSON, STDOUT_LOG, STDERR_LOG = "result.json", "stdout.log", "stderr.log"
-SIMULATOR_LOG, START_MARKER = "simulator.jsonl", "started"
+SIMULATOR_LOG, START_MARKER, SIMULATOR_PID = "simulator.jsonl", "started", "simulator.pid"
 SIMULATOR_START_SECONDS = 60
 
 # Run inside the namespace: bring lo up, then exec the rest of argv.
-_LO_UP_EXEC = r"""
-import fcntl, os, socket, struct, sys
-s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-flags = struct.unpack("16sH", fcntl.ioctl(s, 0x8913, struct.pack("16sH", b"lo", 0))[:18])[1]
-fcntl.ioctl(s, 0x8914, struct.pack("16sH", b"lo", flags | 1))
-os.execvp(sys.argv[1], sys.argv[1:])
-"""
+_LO_UP_EXEC = LO_UP_SCRIPT + "import os, sys\nos.execvp(sys.argv[1], sys.argv[1:])\n"
 
 # Online: after lo is up, start the simulator in the namespace and wait until it
 # answers, then touch the marker (the wall clock starts) and exec the entry.
-# argv: marker, timeout, then the simulator command, "--", then the entry command.
+# argv: marker, simulator pid file, port, timeout, then the simulator command, "--", then the entry command.
 # The simulator stays in the process group; the supervisor kills it when the entry ends.
-_ONLINE_EXEC = _LO_UP_EXEC.rsplit("os.execvp", 1)[0] + r"""
-import subprocess, time
-marker, timeout = sys.argv[1], float(sys.argv[2])
+_ONLINE_EXEC = LO_UP_SCRIPT + r"""
+import os, subprocess, sys, time
+marker, pidfile, port, timeout = sys.argv[1], sys.argv[2], int(sys.argv[3]), float(sys.argv[4])
 cut = sys.argv.index("--")
-sim = subprocess.Popen(sys.argv[3:cut], stdout=subprocess.PIPE, text=True)
-url = sim.stdout.readline().strip()
+sim = subprocess.Popen(sys.argv[5:cut], stdout=subprocess.DEVNULL)
+open(pidfile, "w").write(str(sim.pid))  # the supervisor leaves it out of the entry's memory
 deadline = time.monotonic() + timeout
 while True:  # connect only: a request would show up in the log
     try:
-        socket.create_connection(("127.0.0.1", int(url.rsplit(":", 1)[1].strip("/"))), 2).close()
+        socket.create_connection(("127.0.0.1", port), 2).close()
         break
     except OSError:
         if sim.poll() is not None or time.monotonic() > deadline:
@@ -79,11 +73,13 @@ class RunRefused(Exception):
 def launch_argv(
     image: Path, input_dir: Path, output_dir: Path, scratch_dir: Path,
     *, simulator: list[str] | None = None, marker: Path | None = None,
+    pid_file: Path | None = None,
 ) -> list[str]:
     """The argv the supervisor runs: a loopback-only namespace around Apptainer.
 
     With ``simulator`` (its command) the namespace first starts the simulator and
-    touches ``marker`` once it answers, just before the entry's container starts.
+    touches ``marker`` once it answers, just before the entry's container starts,
+    and writes the simulator's pid to ``pid_file``.
     """
     entry = [
         "apptainer", "run", "--containall",
@@ -96,7 +92,7 @@ def launch_argv(
         return [*UNSHARE, sys.executable, "-c", _LO_UP_EXEC, *entry]
     return [
         *UNSHARE, sys.executable, "-c", _ONLINE_EXEC,
-        str(marker), str(SIMULATOR_START_SECONDS), *simulator, "--", *entry,
+        str(marker), str(pid_file), str(SIMULATOR_PORT), str(SIMULATOR_START_SECONDS), *simulator, "--", *entry,
     ]
 
 
@@ -134,13 +130,35 @@ def _toolkit_version() -> str:
         return "unknown"
 
 
+def _prepare(source, bundle, sub_track, run_dir, limits, merged, host) -> Path:
+    """Probe the host, copy the input directory in and check it; raise ``RunRefused``."""
+    report = probe_host(merged, host=host, tmp_dir=run_dir, output_dir=run_dir)
+    if not report["valid"]:
+        lines = [f"{c['message']} (fix: {c['fix']})" for c in report["checks"] if not c["ok"]]
+        raise RunRefused("the host can't run the harness: " + "; ".join(lines))
+    input_dir = run_dir / INPUT
+    shutil.copytree(source, input_dir)
+    try:
+        write_run_json(
+            input_dir / "run.json", sub_track, limits_file=limits,
+            generation_file=bundle / "generation.json" if sub_track == ONLINE else None,
+        )
+    except ValueError as e:
+        raise RunRefused(str(e)) from None
+    violations = check_input_dir(input_dir)
+    if violations:
+        raise RunRefused(f"the input directory is invalid: {violations[0].message}", violations)
+    return input_dir
+
+
 def run(image, bundle, sub_track: str, run_dir, limits=None, *, host=None) -> dict:
     """Run ``image`` on ``bundle``'s ``sub_track`` in ``run_dir``; return the run record.
 
     ``limits`` is the path of a limits file (default: the defaults). Raises
     ``RunRefused`` before launching anything if the run dir isn't empty, the
-    limits or the input directory are invalid, or the host can't run the harness.
-    A crash or a hit limit is not a refusal: it is in the record.
+    limits or the input directory are invalid, or the host can't run the harness;
+    a refusal leaves the run dir as it was. A crash or a hit limit is not a
+    refusal: it is in the record.
     """
     image, bundle, run_dir = Path(image), Path(bundle), Path(run_dir)
     online = sub_track == ONLINE
@@ -163,30 +181,23 @@ def run(image, bundle, sub_track: str, run_dir, limits=None, *, host=None) -> di
     merged = load_limits(limits)
     merged.pop("action_budget", None)
 
+    existed = run_dir.exists()
     run_dir.mkdir(parents=True, exist_ok=True)
-    report = probe_host(merged, host=host, tmp_dir=run_dir, output_dir=run_dir)
-    if not report["valid"]:
-        lines = [f"{c['message']} (fix: {c['fix']})" for c in report["checks"] if not c["ok"]]
-        raise RunRefused("the host can't run the harness: " + "; ".join(lines))
-
-    input_dir, output_dir, scratch = run_dir / INPUT, run_dir / OUTPUT, run_dir / SCRATCH
-    shutil.copytree(source, input_dir)
     try:
-        write_run_json(
-            input_dir / "run.json", sub_track, limits_file=limits,
-            generation_file=bundle / "generation.json" if online else None,
-        )
-    except ValueError as e:
-        raise RunRefused(str(e)) from None
-    violations = check_input_dir(input_dir)
-    if violations:
-        raise RunRefused(f"the input directory is invalid: {violations[0].message}", violations)
-
+        input_dir = _prepare(source, bundle, sub_track, run_dir, limits, merged, host)
+    except RunRefused:  # leave the run dir as it was: absent, or empty
+        for child in run_dir.iterdir():
+            shutil.rmtree(child) if child.is_dir() and not child.is_symlink() else child.unlink()
+        if not existed:
+            run_dir.rmdir()
+        raise
+    output_dir, scratch = run_dir / OUTPUT, run_dir / SCRATCH
     output_dir.mkdir()
     scratch.mkdir()
-    simulator = marker = None
+    simulator = marker = pid_file = None
     if online:
         marker = (run_dir / START_MARKER).resolve()
+        pid_file = (run_dir / SIMULATOR_PID).resolve()
         simulator = [
             sys.executable, "-m", "ipc_dlt.simulator", str(bundle.resolve()),
             "--port", str(SIMULATOR_PORT), "--log", str((run_dir / SIMULATOR_LOG).resolve()),
@@ -197,15 +208,16 @@ def run(image, bundle, sub_track: str, run_dir, limits=None, *, host=None) -> di
         outcome = supervise(
             launch_argv(
                 image.resolve(), input_dir.resolve(), output_dir.resolve(), scratch.resolve(),
-                simulator=simulator, marker=marker,
+                simulator=simulator, marker=marker, pid_file=pid_file,
             ),
             merged, output_dir, scratch, run_dir / STDOUT_LOG, run_dir / STDERR_LOG,
-            start_marker=marker, env={**os.environ, "PYTHONPATH": _package_path()} if online else None,
+            start_marker=marker, exclude_pid_file=pid_file, env={**os.environ, "PYTHONPATH": _package_path()} if online else None,
         )
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
-        if marker is not None:
-            marker.unlink(missing_ok=True)
+        for leftover in (marker, pid_file):
+            if leftover is not None:
+                leftover.unlink(missing_ok=True)
 
     model = output_dir / "domain.pddl"
     present = model.is_file() and not model.is_symlink()

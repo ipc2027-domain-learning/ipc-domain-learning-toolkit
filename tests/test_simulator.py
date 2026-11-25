@@ -244,3 +244,67 @@ def test_request_log(tmp_path):
     assert "request" not in lines[4]
     assert lines[4]["request_excerpt"] == "x" * 1024
     assert lines[4]["status"] == 400
+
+
+def raw_post(url, head, body=b""):
+    import socket
+
+    host, port = url.removeprefix("http://").rstrip("/").split(":")
+    with socket.create_connection((host, int(port)), timeout=5) as s:
+        s.sendall(head + b"\r\nConnection: close\r\n\r\n" + body)
+        data = b""
+        while chunk := s.recv(65536):
+            data += chunk
+    status = int(data.split()[1])
+    return status, json.loads(data.split(b"\r\n\r\n", 1)[1])
+
+
+def test_a_bad_content_length_gets_a_json_error(url):
+    status, body = raw_post(url, b"POST /act HTTP/1.1\r\nHost: x\r\nContent-Length: abc")
+    assert status == 400 and body["error"] == "malformed"
+    status, body = raw_post(url, b"POST /act HTTP/1.1\r\nHost: x\r\nContent-Length: -5")
+    assert status == 400 and body["error"] == "malformed"
+
+
+def test_an_unexpected_exception_gets_a_json_500():
+    from ipc_dlt.simulator import _handler
+
+    class Broken:
+        budget = 1
+
+        def reset(self, problem):
+            raise RuntimeError("boom")
+
+        def rendered_state(self):
+            return []
+
+    server = HTTPServer(("127.0.0.1", 0), _handler(Broken()))
+    thread = threading.Thread(target=server.handle_request)
+    thread.start()
+    try:
+        body = b'{"problem": "p01"}'
+        status, got = raw_post(
+            f"http://127.0.0.1:{server.server_port}/",
+            b"POST /reset HTTP/1.1\r\nHost: x\r\nContent-Length: %d" % len(body), body,
+        )
+    finally:
+        thread.join()
+        server.server_close()
+    assert status == 500 and got["error"] == "internal"
+
+
+def test_a_json_null_body_is_malformed_and_logged_as_an_excerpt(tmp_path):
+    import urllib.error
+    import urllib.request
+
+    log = tmp_path / "sim.jsonl"
+    proc, url = start_server("--log", str(log))
+    try:
+        with pytest.raises(urllib.error.HTTPError) as caught:
+            urllib.request.urlopen(urllib.request.Request(url + "act", data=b"null", method="POST"))
+        assert caught.value.code == 400
+    finally:
+        proc.terminate()
+        proc.wait()
+    line = read_log(log)[1]
+    assert "request" not in line and line["request_excerpt"] == "null" and line["status"] == 400

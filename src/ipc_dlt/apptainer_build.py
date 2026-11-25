@@ -40,14 +40,14 @@ def build(recipe: Path, image: Path | None = None) -> Path:
 
     Raises ``RecipeRefused`` (nothing is run) or ``BuildFailed``.
     """
-    recipe = Path(recipe)
+    recipe = Path(recipe).resolve()
     violations = [
         *check_recipe_name(recipe.name),
         *check_recipe_text(recipe.read_text(errors="replace")),
     ]
     if violations:
         raise RecipeRefused(violations)
-    image = Path(image) if image is not None else default_image(recipe)
+    image = Path(image).resolve() if image is not None else default_image(recipe)
     result = subprocess.run(
         ["apptainer", "build", str(image), str(recipe)], cwd=recipe.parent
     )

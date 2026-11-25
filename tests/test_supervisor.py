@@ -13,7 +13,7 @@ from ipc_dlt.supervisor import TRUNCATION_MARKER, supervise
 MIB = 1024 * 1024
 
 
-def run(tmp_path, code, start_marker=None, **limits):
+def run(tmp_path, code, start_marker=None, exclude_pid_file=None, **limits):
     out, scratch = tmp_path / "out", tmp_path / "scratch"
     out.mkdir()
     scratch.mkdir()
@@ -28,6 +28,7 @@ def run(tmp_path, code, start_marker=None, **limits):
         env={**os.environ, "OUT": str(out), "SCRATCH": str(scratch)},
         poll_seconds=0.05,
         start_marker=start_marker,
+        exclude_pid_file=exclude_pid_file,
     )
     return outcome, out, scratch
 
@@ -162,3 +163,17 @@ def test_the_wall_clock_starts_when_the_start_marker_appears(tmp_path):
     outcome, _, _ = run(tmp_path, code, start_marker=marker, wall_clock_seconds=1)
     assert outcome.ended_by == "none"
     assert 0.4 < outcome.wall_seconds < 1.2
+
+
+def test_an_excluded_process_does_not_count_toward_memory(tmp_path):
+    pidfile = tmp_path / "excluded.pid"
+    code = f"""
+        import subprocess, sys, time, pathlib
+        hog = subprocess.Popen([sys.executable, "-c", {HOG!r}])
+        pathlib.Path({str(pidfile)!r}).write_text(str(hog.pid))
+        time.sleep(1.5)
+        hog.kill()
+    """
+    outcome, _, _ = run(tmp_path, code, memory_mib=100, exclude_pid_file=pidfile)
+    assert outcome.ended_by == "none"
+    assert outcome.peak_rss_bytes < 100 * MIB

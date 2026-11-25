@@ -293,3 +293,24 @@ def test_the_null_entry_runs_in_online(tmp_path):
     assert record["ended_by"] == "none" and record["model_present"] is True
     assert (d / "simulator.jsonl").is_file()
     assert record["attempts_used"] == 0
+
+
+def test_a_refusal_before_launch_leaves_no_run_dir(tmp_path, bundle_dir, fake_apptainer):
+    d = tmp_path / "r"
+    with pytest.raises(RunRefused):
+        run(fake_apptainer, bundle_dir, "noisy", d, host=FakeHost(fail=["userns"]))
+    assert not d.exists()
+    broken = tmp_path / "broken"
+    shutil.copytree(bundle_dir, broken)
+    (broken / "noisy" / "dataset.json").write_text("not json")
+    with pytest.raises(RunRefused):
+        run(fake_apptainer, broken, "noisy", d, host=FakeHost())
+    assert not d.exists()
+
+
+def test_a_refusal_leaves_an_existing_empty_run_dir_empty(tmp_path, bundle_dir, fake_apptainer):
+    d = tmp_path / "r"
+    d.mkdir()
+    with pytest.raises(RunRefused):
+        run(fake_apptainer, bundle_dir, "noisy", d, host=FakeHost(fail=["userns"]))
+    assert list(d.iterdir()) == []
