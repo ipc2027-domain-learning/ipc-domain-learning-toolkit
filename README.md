@@ -90,6 +90,7 @@ ipc-dlt check-dataset dataset/                           # a dataset (no run.jso
 ipc-dlt check-heldout heldout/                           # held-out problems you wrote
 ipc-dlt check-recipe Apptainer.my-learner.partial        # a recipe filename
 ipc-dlt shell domain.pddl partial                        # print a reference domain's shell
+ipc-dlt simulator practice/bundles/gripper --port 8765   # serve a bundle's Online problems
 ```
 
 Every command takes `--json` and `--help`. Exit codes: 0 valid, 1 violations, 2 usage error. Every violation has a stable `code` to script against. The checks are also available from Python:
