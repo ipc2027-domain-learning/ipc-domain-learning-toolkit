@@ -6,7 +6,7 @@ import argparse
 from pathlib import Path
 
 from ..cli.registry import UsageError, command
-from ..apptainer_recipe import check_recipe_name
+from ..apptainer_recipe import check_recipe_name, check_recipe_text
 from ..violations import Location, Violation
 
 
@@ -16,7 +16,7 @@ def _arguments(parser: argparse.ArgumentParser) -> None:
 
 @command(
     "check-recipe",
-    help="check a recipe's filename (Apptainer.<shortname>.<subtrack>)",
+    help="check a recipe's filename (Apptainer.<shortname>.<subtrack>), labels and %runscript",
     arguments=_arguments,
 )
 def check_recipe(args: argparse.Namespace):
@@ -25,5 +25,8 @@ def check_recipe(args: argparse.Namespace):
         raise UsageError(f"{path} is not a file")
     return [
         Violation(v.code, v.message, v.location or Location(file=str(path)))
-        for v in check_recipe_name(path.name)
+        for v in (
+            *check_recipe_name(path.name),
+            *check_recipe_text(path.read_text(errors="replace")),
+        )
     ]

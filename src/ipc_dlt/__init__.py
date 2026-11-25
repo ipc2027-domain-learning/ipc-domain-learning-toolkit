@@ -15,7 +15,7 @@ from .generation import (
 from .heldout import check_heldout
 from .initial_states import check_initial_states
 from .input_dir import check_input_dir
-from .apptainer_recipe import check_recipe_name
+from .apptainer_recipe import check_recipe_name, check_recipe_text
 from .run_json import check_run_json
 from .shell import ShellError, shell
 from .traces import check_trace
@@ -34,6 +34,7 @@ __all__ = [
     "check_initial_states",
     "check_input_dir",
     "check_recipe_name",
+    "check_recipe_text",
     "check_run_json",
     "check_trace",
     "generate",
