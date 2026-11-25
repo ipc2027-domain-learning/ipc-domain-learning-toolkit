@@ -144,7 +144,7 @@ By default the run uses the competition limits. A `run.json` written by the harn
 }
 ```
 
-To test with other limits, say a short wall clock, pass `--limits limits.json`, whose keys are all optional (for example `{"wall_clock_seconds": 600}`).
+To test with other limits, say a short wall clock, pass `--limits limits.json`, whose keys are all optional. Like every JSON file here it is written as `json.dumps(data, indent=2)` plus a newline, for example `{\n  "wall_clock_seconds": 600\n}\n`.
 
 Check the model it wrote:
 
