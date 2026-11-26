@@ -50,12 +50,10 @@ CODES: dict[str, str] = {
 def check_limits(path: str | PathLike) -> list[Violation]:
     """Check a ``limits.json`` file; every key is optional."""
     file = str(path)
-    data, violations = canonical_json.read(path)
+    data, violations = json_schema.read_object(path)
     if data is None:
         return violations
     violations += json_schema.check_keys(data, (), file, allowed=KEYS)
-    if not isinstance(data, dict):
-        return violations
     violations += json_schema.check_format_version(data, FORMAT_VERSIONS, file)
     for key in KEYS[1:]:
         if key in data and not (is_int(data[key]) and data[key] > 0):
@@ -86,6 +84,16 @@ def load_limits(path: str | PathLike | None = None) -> dict[str, int]:
     return limits
 
 
+def generation_action_budget(generation_file: str | PathLike | None) -> int:
+    """Read the positive Online action budget from a bundle's generation record."""
+    generation = json_schema.load_object(generation_file) if generation_file is not None else None
+    recipe = (generation or {}).get("recipe")
+    budget = recipe.get("action_budget") if isinstance(recipe, dict) else None
+    if not is_int(budget) or budget < 1:
+        raise ValueError("expected a positive integer action_budget in generation.json or the limits file")
+    return budget
+
+
 def write_run_json(
     path: str | PathLike,
     sub_track: str,
@@ -105,11 +113,6 @@ def write_run_json(
     budget = limits.pop("action_budget", None)
     run = {"format_version": 1, **limits}
     if sub_track == ONLINE:
-        if budget is None and generation_file is not None:
-            generation = json_schema.load_object(generation_file) or {}
-            budget = (generation.get("recipe") or {}).get("action_budget")
-        if budget is None:
-            raise ValueError("no action_budget in the limits file or generation.json")
-        run["action_budget"] = budget
+        run["action_budget"] = generation_action_budget(generation_file) if budget is None else budget
         run["simulator_url"] = SIMULATOR_URL
     canonical_json.write(path, run)

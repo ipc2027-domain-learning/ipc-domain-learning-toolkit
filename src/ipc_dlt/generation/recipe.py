@@ -155,11 +155,8 @@ class _Reader:
         self.violations.append(Violation(code, message, location))
 
     def run(self) -> None:
-        data, self.violations = canonical_json.read(self.path)
+        data, self.violations = json_schema.read_object(self.path)
         if data is None:
-            return
-        if not isinstance(data, dict):
-            self.report("not-an-object", "must hold a JSON object")
             return
         self.data = data
         self._check_keys()

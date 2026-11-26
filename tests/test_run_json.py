@@ -40,6 +40,7 @@ def test_serialization_is_checked(tmp_path):
     assert codes(tmp_path, "[\n") == ["invalid-json"]
     assert codes(tmp_path, json.dumps(FIXED)) == ["not-canonical"]
     assert codes(tmp_path, ["x"]) == ["not-an-object"]
+    assert codes(tmp_path, None) == ["not-an-object"]
 
 
 def test_only_format_version_1_is_accepted(tmp_path):

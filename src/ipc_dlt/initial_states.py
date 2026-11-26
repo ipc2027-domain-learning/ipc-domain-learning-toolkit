@@ -89,12 +89,10 @@ class _Checker:
         self.violations.append(Violation(code, message, Location(self.file, json_path=pointer(*parts))))
 
     def check(self, path, problems) -> list[Violation]:
-        data, self.violations = canonical_json.read(path)
+        data, self.violations = json_schema.read_object(path)
         if data is None:
             return self.violations
         self.violations += json_schema.check_keys(data, KEYS, self.file)
-        if not isinstance(data, dict):
-            return self.violations
         self.violations += json_schema.check_format_version(data, FORMAT_VERSIONS, self.file)
         if "states" in data:
             self.states(data["states"], problems)

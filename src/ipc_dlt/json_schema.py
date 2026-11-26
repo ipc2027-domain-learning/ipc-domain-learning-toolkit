@@ -12,6 +12,7 @@ from collections.abc import Sequence
 from os import PathLike
 from pathlib import Path
 
+from . import canonical_json
 from .violations import Location, Violation
 
 CODES = {
@@ -35,6 +36,16 @@ def load_object(path: str | PathLike) -> dict | None:
     except (OSError, UnicodeDecodeError, ValueError):
         return None
     return data if isinstance(data, dict) else None
+
+
+def read_object(path: str | PathLike) -> tuple[dict | None, list[Violation]]:
+    """Read a canonical JSON object and report both serialization and shape errors."""
+    data, violations = canonical_json.read(path)
+    if isinstance(data, dict):
+        return data, violations
+    if not any(v.code == "invalid-json" for v in violations):
+        violations += check_keys(data, (), str(path))
+    return None, violations
 
 
 def is_int(value: object) -> bool:

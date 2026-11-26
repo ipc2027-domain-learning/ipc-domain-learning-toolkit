@@ -21,9 +21,8 @@ from pddl.core import Domain
 from pddlutils import Task
 from pddlutils.exceptions import PDDLLogicError
 
-from . import json_schema
 from .atoms import canonical
-from .limits import SIMULATOR_PORT, load_limits
+from .limits import SIMULATOR_PORT, generation_action_budget, load_limits
 from .names import ascii_fold, is_symbol
 from .pddl_parse import read_domain, read_problem
 
@@ -92,8 +91,7 @@ class Simulator:
             p.stem: p for p in sorted((bundle / "online-problems").glob("*.pddl"))
         }
         if action_budget is None:
-            generation = json_schema.load_object(bundle / "generation.json") or {}
-            action_budget = generation["recipe"]["action_budget"]
+            action_budget = generation_action_budget(bundle / "generation.json")
         self.budget = action_budget
         self._tasks: dict[str, Task] = {}
         self.task: Task | None = None

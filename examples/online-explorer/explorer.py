@@ -1,9 +1,9 @@
 """Online explorer: a template for using the simulator client.
 
-It resets each problem in turn and tries random well-formed ground actions over
-the shell's constants. It stops when the action budget is used up or a margin
-before the wall clock in run.json is reached, then writes the shell as
-domain.pddl. It learns nothing: replace explore() and the final write.
+It first writes the shell as domain.pddl, then resets each problem in turn and
+tries random well-formed ground actions over the shell's constants. It stops when
+the action budget is used up or a margin before the wall clock in run.json is
+reached. It learns nothing: replace explore().
 
 Usage: explorer.py <input-dir> <output-dir>
 """
@@ -121,14 +121,15 @@ def main(in_dir, out_dir):
     with open(os.path.join(in_dir, "dataset.json"), encoding="utf-8") as f:
         problems = json.load(f)["problems"]
     shell = os.path.join(in_dir, "domain.pddl")
-    candidates = ground_actions(*read_shell(shell))
-    explore(Simulator.from_run_json(run_json), problems, candidates, wall_clock)
     # Write to a temporary file, then rename, so domain.pddl is never half-written.
     fd, tmp = tempfile.mkstemp(dir=out_dir, prefix=".domain.pddl.")
     os.close(fd)
     shutil.copyfile(shell, tmp)
     os.chmod(tmp, 0o644)
     os.replace(tmp, os.path.join(out_dir, "domain.pddl"))
+
+    candidates = ground_actions(*read_shell(shell))
+    explore(Simulator.from_run_json(run_json), problems, candidates, wall_clock)
 
 
 if __name__ == "__main__":

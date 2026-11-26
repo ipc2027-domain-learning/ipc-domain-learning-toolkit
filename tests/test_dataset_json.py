@@ -92,6 +92,7 @@ def test_valid_dataset_json_in_every_sub_track(tmp_path):
 
 def test_top_level_must_be_an_object(tmp_path):
     assert codes(tmp_path, ["p00"]) == ["not-an-object"]
+    assert codes(tmp_path, None) == ["not-an-object"]
 
 
 def test_missing_key(tmp_path):

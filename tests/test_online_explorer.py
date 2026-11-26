@@ -26,6 +26,24 @@ def test_its_recipe_passes_check_recipe():
     assert r.returncode == 0, r.stdout + r.stderr
 
 
+def test_explorer_leaves_a_model_if_grounding_is_interrupted(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(EXPLORER))
+    import explorer
+
+    inputs, output = tmp_path / "input", tmp_path / "output"
+    shutil.copytree(PRACTICE / "online", inputs)
+    (inputs / "run.json").write_text(json.dumps({"wall_clock_seconds": 60}))
+    output.mkdir()
+
+    def interrupted(*args):
+        raise RuntimeError("grounding interrupted")
+
+    monkeypatch.setattr(explorer, "ground_actions", interrupted)
+    with pytest.raises(RuntimeError, match="grounding interrupted"):
+        explorer.main(inputs, output)
+    assert (output / "domain.pddl").read_bytes() == (inputs / "domain.pddl").read_bytes()
+
+
 @pytest.mark.apptainer
 @pytest.mark.skipif(shutil.which("apptainer") is None, reason="needs Apptainer")
 def test_the_explorer_runs_in_online_on_the_practice_bundle(tmp_path):
