@@ -38,6 +38,7 @@ def test_serialization_and_shape(tmp_path):
     assert codes(tmp_path, "[\n") == ["invalid-json"]
     assert codes(tmp_path, json.dumps({"cores": 2})) == ["not-canonical"]
     assert codes(tmp_path, ["x"]) == ["not-an-object"]
+    assert codes(tmp_path, None) == ["not-an-object"]
 
 
 def test_unknown_keys_and_versions(tmp_path):
@@ -89,6 +90,12 @@ def test_writer_online_takes_budget_from_generation_json(tmp_path):
     assert data["action_budget"] == 77
     assert data["simulator_url"] == f"http://127.0.0.1:{limits.SIMULATOR_PORT}/"
     assert list(data)[-2:] == ["action_budget", "simulator_url"]
+
+
+@pytest.mark.parametrize("value", [0, False, "10"])
+def test_writer_refuses_an_invalid_generation_budget(tmp_path, value):
+    with pytest.raises(ValueError, match="action_budget"):
+        write_run_json(tmp_path / "run.json", "online", generation_file=generation(tmp_path, value))
 
 
 def test_writer_limits_override_the_generation_budget(tmp_path):

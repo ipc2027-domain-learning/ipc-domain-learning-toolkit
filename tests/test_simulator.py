@@ -6,6 +6,7 @@ tests ``reset`` between themselves. The budget test starts its own server.
 
 import ast
 import json
+import shutil
 import subprocess
 import sys
 import threading
@@ -28,6 +29,20 @@ START = {
     "(at ball1 rooma)", "(at ball2 rooma)", "(at ball3 roomb)", "(at ball4 roomb)",
     "(at-robby rooma)", "(free left)", "(free right)",
 }
+
+
+@pytest.mark.parametrize("metadata", [{}, {"recipe": []}, {"recipe": {"action_budget": False}}])
+def test_standalone_simulator_refuses_invalid_bundle_budget(tmp_path, metadata):
+    shutil.copytree(BUNDLE / "online-problems", tmp_path / "online-problems")
+    (tmp_path / "heldout").mkdir()
+    shutil.copy(BUNDLE / "heldout/domain.pddl", tmp_path / "heldout")
+    canonical_json.write(tmp_path / "generation.json", metadata)
+    result = subprocess.run(
+        [sys.executable, "-m", "ipc_dlt", "simulator", str(tmp_path), "--port", "0"],
+        capture_output=True, text=True, timeout=5,
+    )
+    assert result.returncode == 2 and "action_budget" in result.stderr
+    assert "Traceback" not in result.stderr
 
 
 def start_server(*extra):

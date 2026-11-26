@@ -145,7 +145,7 @@ def _prepare(source, bundle, sub_track, run_dir, limits, merged, host) -> Path:
         )
     except ValueError as e:
         raise RunRefused(str(e)) from None
-    violations = check_input_dir(input_dir)
+    violations = check_input_dir(input_dir, expected_sub_track=sub_track)
     if violations:
         raise RunRefused(f"the input directory is invalid: {violations[0].message}", violations)
     return input_dir

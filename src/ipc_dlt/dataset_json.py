@@ -70,7 +70,7 @@ def keys_for(sub_track: str) -> tuple[str, ...]:
 def check_dataset_json(path: str | PathLike) -> list[Violation]:
     """Check a ``dataset.json`` file against its schema and serialization."""
     file = str(path)
-    data, violations = canonical_json.read(path)
+    data, violations = json_schema.read_object(path)
     if data is None:
         return violations
     sub_track = data.get("sub_track") if isinstance(data, dict) else None
@@ -79,8 +79,6 @@ def check_dataset_json(path: str | PathLike) -> list[Violation]:
         violations += json_schema.check_keys(data, keys_for(sub_track), file)
     else:
         violations += json_schema.check_keys(data, COMMON_KEYS, file, allowed=ALL_KEYS)
-    if not isinstance(data, dict):
-        return violations
 
     violations += json_schema.check_format_version(data, FORMAT_VERSIONS, file)
     if "sub_track" in data and not known:

@@ -241,6 +241,7 @@ def test_a_good_value_is_accepted(tmp_path, key, value):
         ("not json", ["invalid-json"]),
         ('{"format_version": 1}', ["not-canonical"]),
         ("[\n  1\n]\n", ["not-an-object"]),
+        ("null\n", ["not-an-object"]),
         ("{}\n", ["missing-key"]),
         ('{\n  "format_version": 2\n}\n', ["unsupported-format-version"]),
         ('{\n  "format_version": "1"\n}\n', ["unsupported-format-version"]),

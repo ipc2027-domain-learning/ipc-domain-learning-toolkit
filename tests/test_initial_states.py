@@ -61,6 +61,7 @@ def test_missing_file_is_unreadable(tmp_path):
 
 def test_top_level_must_be_an_object(tmp_path):
     assert codes(tmp_path, [1]) == ["not-an-object"]
+    assert codes(tmp_path, None) == ["not-an-object"]
 
 
 def test_missing_keys_are_reported(tmp_path):

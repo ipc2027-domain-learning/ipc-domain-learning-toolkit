@@ -55,12 +55,10 @@ def check_run_json(path: str | PathLike, sub_track: str) -> list[Violation]:
     if sub_track not in SUB_TRACKS:
         raise ValueError(f"unknown sub-track {sub_track!r}")
     file = str(path)
-    data, violations = canonical_json.read(path)
+    data, violations = json_schema.read_object(path)
     if data is None:
         return violations
     violations += json_schema.check_keys(data, keys_for(sub_track), file)
-    if not isinstance(data, dict):
-        return violations
 
     violations += json_schema.check_format_version(data, FORMAT_VERSIONS, file)
     for key in (*LIMIT_KEYS, "action_budget"):

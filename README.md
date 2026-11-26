@@ -17,6 +17,7 @@ Requires Python 3.10+.
 ```
 pip install .
 ```
+We recommend a virtual environment, for example with [uv](https://docs.astral.sh/uv/): `uv venv .venv && uv pip install --python .venv/bin/python .`.
 
 This installs the `ipc-dlt` command and the `ipc_dlt` Python package. Dependencies ([macq](https://github.com/ai-planning/macq), [pddl](https://github.com/AI-Planning/pddl), [pddl-utils](https://github.com/AI-Planning/pddl-utils)) are pinned in `requirements.txt`.
 
@@ -33,7 +34,7 @@ Actions are never hidden or corrupted. In Partial and Noisy, each state independ
 
 ## What your entry receives
 
-Your entry is an Apptainer recipe named `Apptainer.<shortname>.<subtrack>` (shortname: lowercase letters, digits and hyphens, at most 32 characters). It is run as `run <input-dir> <output-dir>`, once per domain and sub-track. The input directory is read-only:
+Your entry is an Apptainer recipe named `Apptainer.<shortname>.<subtrack>` (shortname: lowercase letters, digits and hyphens, at most 32 characters). It must set the labels `Name`, `Authors`, `Description` and `License`, and have a `%runscript`. It is run as `run <input-dir> <output-dir>`, once per domain and sub-track. The input directory is read-only:
 
 ```
 domain.pddl        the domain shell
@@ -42,10 +43,10 @@ run.json           the limits of this run
 traces/0000.json   one file per trace (not in Online)
 ```
 
-- **`domain.pddl`** is the *domain shell*: the reference domain's name, types, constants, predicates and action signatures, with every precondition and effect removed. Its `:requirements` are always `:strips :typing`. In Action-only the predicates are removed too.
+- **`domain.pddl`** is the *domain shell*: the reference domain's name, types, constants, predicates and action signatures, with every precondition and effect removed. Its `:requirements` are always `:strips :typing`. In Action-only the predicates are removed too. Every object in the traces is one of the shell's constants (dataset problems declare no objects of their own), so a learner that declares the objects it observes must drop the shell's `:constants` first.
 - **`dataset.json`** lists opaque problem ids (`p00`, `p01`, …). An id only tells you which traces share an initial state. It also gives `max_trace_length`, and `hide_rate` or `flip_rate` where relevant. In Noisy, `flip_mode` says how the rate was set: `"auto"` (the toolkit chose it, and `flip_target` is the exact number of atoms flipped in every state) or `"fixed"` (the organizers chose it, and `flip_target` is null).
 - **`run.json`** gives the wall-clock, memory, core, output and log limits, plus `action_budget` and `simulator_url` in Online. Read your limits from here instead of hard-coding them.
-- **Trace files** are in [macq](https://github.com/ai-planning/macq)'s trace format, so `macq.io.read_trace` loads them directly. A Partial trace, shown compactly (the real files are `json.dumps(..., indent=2)` plus a newline):
+- **Trace files** are in [macq](https://github.com/ai-planning/macq)'s trace format, so `macq.io.read_trace(trace_path, shell_path)` loads them directly. A Partial trace, shown compactly (the real files are `json.dumps(..., indent=2)` plus a newline):
 
   ```json
   {
@@ -59,15 +60,15 @@ traces/0000.json   one file per trace (not in Online)
   }
   ```
 
-  `states[i]` is the state before `actions[i]`. Any atom not listed is false. Partial states always have an `unknown` list, Noisy states never do, and Action-only traces have no `states`. Atoms and actions are written `(name arg1 arg2)` with single spaces.
+  `states[i]` is the state before `actions[i]`. Any atom not listed is false. Partial states always have an `unknown` list, Noisy states never do, and Action-only traces have no `states`. Atoms and actions are written `(name arg1 arg2)` with single spaces. Since the fragment has no equality, an action can name one object for two parameters, such as `(move rooma rooma)` in gripper, and the traces contain such actions.
 
-The **Online simulator** listens on `simulator_url` (loopback only). `POST /reset {"problem": "p01"}` is free and returns the initial state. `POST /act {"action": "(drive t1 L1 L2)"}` costs one unit of the budget whether or not the action applies; it returns `applied` and the (possibly unchanged) state. Malformed requests cost nothing.
+The **Online simulator** listens on `simulator_url` (loopback only). `POST /reset {"problem": "p01"}` is free and returns the initial state. `POST /act {"action": "(drive t1 L1 L2)"}` costs one unit of the budget whether or not the action applies; it returns `applied` and the (possibly unchanged) state. Malformed requests cost nothing. Responses are JSON: `state` is the sorted list of true atoms and `budget_remaining` the budget left, plus `applied` from `/act`. A refusal costs nothing and returns `{"error": ..., "message": ...}`: 409 `no_problem` for an `/act` before any `/reset`, 409 `budget_exhausted` once the budget is used up, and 400 `malformed` for a malformed request or an unknown problem.
 
-Each run gets a fresh container, no network (except the simulator in Online) and no GPU. At the time limit your entry gets SIGTERM, then SIGKILL after `sigterm_grace_seconds`.
+Each run gets a fresh container, no network (except the simulator in Online) and no GPU. At the time limit, or past the memory, output or `/tmp` limit, your entry gets SIGTERM, then SIGKILL after `sigterm_grace_seconds` (at once if memory or a quota passes twice its limit in the meantime). Logs past `log_cap_mib` are truncated; that never ends a run.
 
 ## What your entry writes
 
-Only `<output-dir>/domain.pddl` is read. You may overwrite it at any time (write to a temporary file and rename it), and whatever is there at the end counts. A copy of the shell is always valid, so it makes a safe first output.
+Only `<output-dir>/domain.pddl` is read. You may overwrite it at any time (write to a temporary file in the output directory and rename it: `/tmp` is a separate mount, and a rename across mounts fails), and whatever is there at the end counts. A copy of the shell is always valid, so it makes a safe first output.
 
 The learned model must:
 
@@ -77,7 +78,13 @@ The learned model must:
 - use only the shell's predicates with their argument types. In Action-only you invent your own predicates instead;
 - mention only the action's own parameters in preconditions and effects (no constants). The `:constants` block is either left out or copied exactly from the shell.
 
-Models are evaluated on held-out problems, which may add new objects. Their goals are conjunctions of atoms. In Action-only you may also write `initial_states.json`, giving an initial state for each problem in your own predicates. _Provisional._
+Models are evaluated on held-out problems, which may add new objects. Their goals are conjunctions of atoms. In Action-only you may also write `initial_states.json`, giving an initial state for each problem in your own predicates. _Provisional._ Shown compactly:
+
+```json
+{"format_version": 1, "states": {"p00": ["(clear b1)", "(on b1 b2)"], "p01": []}}
+```
+
+It gives one state for each problem id in `dataset.json`: its true atoms, in your predicates over the shell's constants (an empty list is allowed). The file is written canonically: these two keys in this order, problem ids and each state's atoms sorted by code point, and the whole as `json.dumps(data, indent=2)` plus a newline. Check it from Python with `ipc_dlt.check_initial_states`.
 
 ## Checking your work
 
@@ -127,7 +134,7 @@ Run it exactly as the competition will, on a generated bundle's sub-track (a pra
 ipc-dlt run null.partial.sif practice/bundles/blocksworld partial try/
 ```
 
-The harness copies the sub-track to `try/input/`, writes `run.json`, and runs the image in a fresh container with `input/` read-only at `/input`, `output/` at `/output`, a private `/tmp` with its own quota (`tmp_quota_mib`) and no network. It prints how the run ended, wall time, peak memory, whether a model was left and its violations. The run directory keeps `input/`, `output/`, `stdout.log`, `stderr.log`, `result.json` and, in Online, `simulator.jsonl`; `--json` prints the run record instead. Your runscript must `exec` the learner (or forward signals), or the SIGTERM at a limit never reaches it.
+The harness copies the sub-track to `try/input/`, writes `run.json`, and runs the image in a fresh container with `input/` read-only at `/input`, `output/` at `/output`, a private `/tmp` with its own quota (`tmp_quota_mib`) and no network. It prints how the run ended, wall time, peak memory, whether a model was left and its violations. It exits 0 whenever the harness itself completes, even if your entry crashed, timed out or left no valid model, so read the outcome there or in `result.json`. The run directory keeps `input/`, `output/`, `stdout.log`, `stderr.log`, `result.json` and, in Online, `simulator.jsonl`; `--json` prints the run record instead. Your runscript must `exec` the learner (or forward signals), or the SIGTERM at a limit never reaches it.
 
 By default the run uses the competition limits. A `run.json` written by the harness looks like this (Online adds `action_budget` and `simulator_url`):
 
@@ -177,6 +184,7 @@ ipc-dlt generate --plan my-domain/ seed.json         # size estimates, writes no
 ipc-dlt generate my-domain/ seed.json out/
 ipc-dlt regenerate --check out/ my-domain/ seed.json
 ```
+A domain directory holds the reference `domain.pddl`, `problems/` (the problems the dataset and Online walks start from), `heldout/` and `recipe.json`; `practice/` has five examples. Every object the dataset and Online problems use is a constant of the reference domain, so they declare no `:objects`. Held-out problems may declare new objects, but not the reference's constants.
 
 Generation is byte-reproducible from the same domain directory and seed.
 

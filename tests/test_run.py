@@ -103,6 +103,16 @@ def test_an_invalid_input_dir_is_refused(tmp_path, bundle_dir, fake_apptainer):
     assert e.value.violations
 
 
+def test_a_bundle_directory_must_match_the_requested_sub_track(tmp_path, bundle_dir, fake_apptainer):
+    bundle = tmp_path / "bundle"
+    shutil.copytree(bundle_dir / "partial", bundle / "noisy")
+    dest = tmp_path / "run"
+    with pytest.raises(RunRefused) as exc:
+        run(fake_apptainer, bundle, "noisy", dest, host=FakeHost())
+    assert [v.code for v in exc.value.violations] == ["sub-track-mismatch"]
+    assert not dest.exists()
+
+
 def test_an_unknown_sub_track_is_refused(tmp_path, bundle_dir, fake_apptainer):
     with pytest.raises(RunRefused):
         run(fake_apptainer, bundle_dir, "bogus", tmp_path / "bogus", host=FakeHost())

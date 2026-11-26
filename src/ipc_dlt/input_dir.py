@@ -21,13 +21,17 @@ from .violations import Location, Violation
 CODES: dict[str, str] = {
     **dataset.CODES,
     **run_json.CODES,
+    "sub-track-mismatch": "the dataset names a different sub-track from the requested run",
 }
 """Every violation code ``check_input_dir`` can emit."""
 
 
-def check_input_dir(directory: str | PathLike) -> list[Violation]:
+def check_input_dir(
+    directory: str | PathLike, *, expected_sub_track: str | None = None
+) -> list[Violation]:
     """Check an input directory: the dataset, ``run.json``, and their consistency.
 
+    A caller preparing a run can supply the sub-track it intends to launch.
     Every violation is returned at once; invalid input never raises.
     """
     root = Path(directory)
@@ -42,5 +46,11 @@ def check_input_dir(directory: str | PathLike) -> list[Violation]:
         ]
     sub_track = (load_object(root / DATASET_JSON) or {}).get("sub_track")
     if isinstance(sub_track, str) and sub_track in SUB_TRACKS:
+        if expected_sub_track is not None and sub_track != expected_sub_track:
+            violations.append(Violation(
+                "sub-track-mismatch",
+                f"dataset names {sub_track!r}, but the run requested {expected_sub_track!r}",
+                Location(file=str(root / DATASET_JSON), json_path="/sub_track"),
+            ))
         violations += check_run_json(path, sub_track)
     return violations
