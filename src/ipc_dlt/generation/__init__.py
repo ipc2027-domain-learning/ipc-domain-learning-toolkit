@@ -13,7 +13,7 @@ way round. Its modules:
   reference domain.
 - ``bundle``: ``generate(domain_dir, seed_file, out_dir)``, the bundle.
 - ``plan``: ``plan(domain_dir, seed_file)``, the pre-generation analysis (no walks)
-  and the over-cap estimates that ``generate`` gates on.
+  and the size estimates that ``generate`` can warn about.
 - ``regenerate``: ``regenerate_check(bundle, domain_dir, seed_file)``.
 - ``domain_dir``: the domain directory (``check_domain_dir``), and
   ``read_domain_dir``, the one entry point that later steps (the plan and

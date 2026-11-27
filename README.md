@@ -34,7 +34,7 @@ Actions are never hidden or corrupted. In Partial and Noisy, each state independ
 
 ## What your entry receives
 
-Your entry is an Apptainer recipe named `Apptainer.<shortname>.<subtrack>` (shortname: lowercase letters, digits and hyphens, at most 32 characters). It must set the labels `Name`, `Authors`, `Description` and `License`, and have a `%runscript`. It is run as `run <input-dir> <output-dir>`, once per domain and sub-track. The input directory is read-only:
+Your entry is an Apptainer recipe named `Apptainer.<shortname>.<subtrack>` (shortname: lowercase letters, digits and hyphens, at most 32 characters). Give each configuration a distinct shortname and provide a recipe for each sub-track it enters. Each recipe must set the labels `Name`, `Authors`, `Description` and `License`, and have a `%runscript`. It is run as `run <input-dir> <output-dir>`, once per domain and sub-track. The input directory is read-only:
 
 ```
 domain.pddl        the domain shell
@@ -63,6 +63,8 @@ traces/0000.json   one file per trace (not in Online)
   `states[i]` is the state before `actions[i]`. Any atom not listed is false. Partial states always have an `unknown` list, Noisy states never do, and Action-only traces have no `states`. Atoms and actions are written `(name arg1 arg2)` with single spaces. Since the fragment has no equality, an action can name one object for two parameters, such as `(move rooma rooma)` in gripper, and the traces contain such actions.
 
 The **Online simulator** listens on `simulator_url` (loopback only). `POST /reset {"problem": "p01"}` is free and returns the initial state. `POST /act {"action": "(drive t1 L1 L2)"}` costs one unit of the budget whether or not the action applies; it returns `applied` and the (possibly unchanged) state. Malformed requests cost nothing. Responses are JSON: `state` is the sorted list of true atoms and `budget_remaining` the budget left, plus `applied` from `/act`. A refusal costs nothing and returns `{"error": ..., "message": ...}`: 409 `no_problem` for an `/act` before any `/reset`, 409 `budget_exhausted` once the budget is used up, and 400 `malformed` for a malformed request or an unknown problem.
+
+The default Online budget is the number of traces per dataset problem times the number of dataset problems times the maximum trace length. Each practice domain allows 2,500 actions across all its problem ids. The competition budget is tentative. Use the value in `run.json`.
 
 Each run gets a fresh container, no network (except the simulator in Online) and no GPU. At the time limit, or past the memory, output or `/tmp` limit, your entry gets SIGTERM, then SIGKILL after `sigterm_grace_seconds` (at once if memory or a quota passes twice its limit in the meantime). Logs past `log_cap_mib` are truncated; that never ends a run.
 
@@ -128,6 +130,8 @@ Build an image from a recipe. `build` checks the recipe, then runs Apptainer fro
 ipc-dlt build examples/null-entry/Apptainer.null.partial -o null.partial.sif
 ```
 
+Contest builds have internet access, so a recipe can download its dependencies while building. Include them in the image for use during the run. The time and storage available for builds will be announced separately.
+
 Run it exactly as the competition will, on a generated bundle's sub-track (a practice bundle is one). The run directory must be empty or new:
 
 ```
@@ -185,6 +189,8 @@ ipc-dlt generate my-domain/ seed.json out/
 ipc-dlt regenerate --check out/ my-domain/ seed.json
 ```
 A domain directory holds the reference `domain.pddl`, `problems/` (the problems the dataset and Online walks start from), `heldout/` and `recipe.json`; `practice/` has five examples. Every object the dataset and Online problems use is a constant of the reference domain, so they declare no `:objects`. Held-out problems may declare new objects, but not the reference's constants.
+
+If a dataset is estimated to exceed 256 MiB, `generate` warns and continues without asking. The limit applies separately to each written dataset. If any dataset exceeds it, generation refuses the bundle. With `--plan`, the command writes no bundle and exits with status 1 if the estimate exceeds the limit.
 
 Generation is byte-reproducible from the same domain directory and seed.
 

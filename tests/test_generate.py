@@ -298,54 +298,72 @@ def test_over_cap_plan_flags_it(tmp_path, monkeypatch):
     assert report.over_cap and "traces_per_problem" in report.warning()
 
 
-def test_generate_stops_over_cap_without_a_terminal_and_continues_when_told(
-    tmp_path, monkeypatch
-):
+def test_overestimated_size_warns_and_writes_the_bundle(tmp_path, capsys, monkeypatch):
+    from ipc_dlt.generation import bundle as bundle_module
+
+    monkeypatch.setattr("builtins.input", lambda prompt: pytest.fail("asked for confirmation"))
+    root = build(tmp_path / "d", RECIPE)
+    seed = seed_file(tmp_path)
+    report = plan(root, seed)
+    estimate = report.sub_tracks[0]
+    estimate.estimated_bytes = estimate.byte_cap + 1
+    estimate.over_cap = True
+    monkeypatch.setattr(bundle_module, "plan_checked", lambda domain: report)
+
+    out = tmp_path / "out"
+    assert generate(root, seed, out) == []
+    captured = capsys.readouterr()
+    assert "estimated" in captured.err and "hide_rate" not in captured.err
+    assert captured.out == "" and (out / "generation.json").is_file()
+
+    assert generate(root, seed, tmp_path / "again", continue_over_cap=True) == []
+    assert capsys.readouterr().err == ""
+
+
+@pytest.mark.parametrize("suppress_warning", [False, True])
+def test_written_size_limit_still_refuses_the_bundle(tmp_path, monkeypatch, suppress_warning):
     monkeypatch.setattr(defaults, "CAP_DATASET_BYTES", 100)
     root = build(tmp_path / "d", RECIPE)
     out = tmp_path / "out"
-    with pytest.raises(GenerationRefused, match="cap"):
-        generate(root, seed_file(tmp_path), out)
-    assert not out.exists()
     with pytest.raises(GenerationRefused, match="over the cap"):
-        # the hard check also trips: the output really is over this cap
-        generate(root, seed_file(tmp_path), out, continue_over_cap=True)
+        generate(root, seed_file(tmp_path), out, continue_over_cap=suppress_warning)
     assert not out.exists() and not list(tmp_path.glob(".out.*"))
 
 
-def test_generate_asks_in_a_terminal(tmp_path, monkeypatch):
-    from ipc_dlt.generation import bundle as bundle_module
-
-    monkeypatch.setattr(bundle_module, "_interactive", lambda: True)
-    root = build(tmp_path / "d", RECIPE)
-    # An estimate over a tiny cap; the answer decides. (A "yes" then meets the
-    # hard cap, so lift it by making the estimate alone exceed a cap.)
-    real = bundle_module.plan_checked
-
-    def over(domain_dir):
-        report = real(domain_dir)
-        for s in report.sub_tracks:
-            s.over_cap = True
-        return report
-
-    monkeypatch.setattr(bundle_module, "plan_checked", over)
-    monkeypatch.setattr("builtins.input", lambda prompt: "n")
-    with pytest.raises(GenerationRefused):
-        generate(root, seed_file(tmp_path), tmp_path / "out")
-    monkeypatch.setattr("builtins.input", lambda prompt: "y")
-    assert generate(root, seed_file(tmp_path), tmp_path / "out") == []
-
-
-def test_hard_cap_refuses_an_output_whose_estimate_was_under(tmp_path, monkeypatch):
+def test_written_size_limit_applies_even_when_the_estimate_fits(tmp_path, monkeypatch):
     from ipc_dlt.generation import bundle as bundle_module
 
     root = build(tmp_path / "d", RECIPE)
-    out = tmp_path / "out"
-    monkeypatch.setattr(bundle_module, "_confirm_over_cap", lambda *a: None)
+    seed = seed_file(tmp_path)
+    report = plan(root, seed)
+    assert not report.over_cap
+    monkeypatch.setattr(bundle_module, "plan_checked", lambda domain: report)
     monkeypatch.setattr(defaults, "CAP_DATASET_BYTES", 100)
+
+    out = tmp_path / "out"
     with pytest.raises(GenerationRefused, match="over the cap"):
-        generate(root, seed_file(tmp_path), out)
+        generate(root, seed, out)
     assert not out.exists() and not list(tmp_path.glob(".out.*"))
+
+
+def test_cli_over_cap_estimate_is_advisory(tmp_path, monkeypatch, capsys):
+    from ipc_dlt.cli import main
+
+    monkeypatch.setattr(defaults, "CAP_DATASET_BYTES", 100)
+    root = build(tmp_path / "d", RECIPE)
+    seed = seed_file(tmp_path)
+    args = ["generate", str(root), str(seed)]
+    assert main([*args, "--plan", "--json"]) == 1
+    assert json.loads(capsys.readouterr().out)["over_cap"] is True
+
+    assert main([*args, str(tmp_path / "out"), "--json"]) == 1
+    captured = capsys.readouterr()
+    assert "estimated" in captured.err
+    assert "over the cap" in json.loads(captured.out)["refused"]
+
+    assert main([*args, str(tmp_path / "quiet"), "--continue-over-cap", "--json"]) == 1
+    captured = capsys.readouterr()
+    assert captured.err == "" and "over the cap" in json.loads(captured.out)["refused"]
 
 
 def test_cli_plan_and_cap(tmp_path, monkeypatch):

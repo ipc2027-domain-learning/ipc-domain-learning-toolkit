@@ -448,24 +448,6 @@ def _refuse_if_occupied(out_dir: Path) -> None:
         raise GenerationRefused(f"{out_dir} exists and is not an empty directory")
 
 
-def _interactive() -> bool:
-    return sys.stdin.isatty() and sys.stdout.isatty()
-
-
-def _confirm_over_cap(domain_dir: DomainDir, continue_over_cap: bool) -> None:
-    """Stop, or ask in a terminal, when an estimate exceeds a cap."""
-    estimate = plan_checked(domain_dir)
-    if not estimate.over_cap or continue_over_cap:
-        return
-    if _interactive():
-        print(estimate.warning(), file=sys.stderr)
-        if input("Continue anyway? [y/N] ").strip().lower() in ("y", "yes"):
-            return
-    raise GenerationRefused(
-        estimate.warning() + "\n(pass continue_over_cap / --continue-over-cap to go on)"
-    )
-
-
 def generate(
     domain_dir: str | PathLike,
     seed_file: str | PathLike,
@@ -474,9 +456,9 @@ def generate(
 ) -> list[Violation]:
     """Write the bundle to ``out_dir``; return the violations (none on success).
 
-    Raises ``GenerationRefused`` for a non-empty ``out_dir``, an estimate over a cap
-    (unless ``continue_over_cap``, or the user agrees in a terminal), an oversized
-    output and options not supported yet. On any failure nothing is left at ``out_dir``.
+    An over-cap estimate prints a warning to stderr; ``continue_over_cap``
+    silences it. An oversized dataset or occupied output directory still raises
+    ``GenerationRefused``. Only a verified bundle is moved to ``out_dir``.
     """
     out = Path(out_dir)
     checked, violations = read_domain_dir(domain_dir)
@@ -485,7 +467,10 @@ def generate(
     if violations or checked is None or seed is None:
         return violations
     _refuse_if_occupied(out)
-    _confirm_over_cap(checked, continue_over_cap)
+    if not continue_over_cap:
+        estimate = plan_checked(checked)
+        if estimate.over_cap:
+            print(estimate.warning(), file=sys.stderr)
     walks = _walk(checked, seed)
     pool_size = len(atom_set(read_domain(checked.domain_file)))
     checked, flip_target, violations = _resolve_flip_rate(checked, walks, pool_size)
