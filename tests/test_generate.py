@@ -346,6 +346,85 @@ def test_written_size_limit_applies_even_when_the_estimate_fits(tmp_path, monkey
     assert not out.exists() and not list(tmp_path.glob(".out.*"))
 
 
+def _written_at_cleanup(monkeypatch):
+    """What generate() had written when it removed its temporary output: name -> size."""
+    from pathlib import Path
+
+    from ipc_dlt.generation import bundle as bundle_module
+
+    seen = {}
+    real_rmtree = bundle_module.shutil.rmtree
+
+    def inspect_then_remove(path, *args, **kwargs):
+        root = Path(path)
+        if root.is_dir():
+            seen.update({p.relative_to(root).as_posix(): p.stat().st_size
+                         for p in root.rglob("*") if p.is_file()})
+        return real_rmtree(path, *args, **kwargs)
+
+    monkeypatch.setattr(bundle_module.shutil, "rmtree", inspect_then_remove)
+    return seen
+
+
+@pytest.mark.parametrize("slack, refused", [(-1, "traces/0001.json"), (0, "traces/0002.json")])
+def test_a_dataset_never_has_more_than_the_cap_written(tmp_path, monkeypatch, slack, refused):
+    """Each file is measured before it is written: the one that would take its
+    dataset past the cap is not written, and a dataset exactly at the cap is kept going."""
+    root = build(tmp_path / "d", RECIPE)
+    full = tmp_path / "full"  # the same domain and seed, under the real cap
+    assert generate(root, seed_file(tmp_path), full) == []
+    partial = full / "partial"
+    head = sum(p.stat().st_size for p in partial.iterdir() if p.is_file())
+    sizes = [p.stat().st_size for p in sorted((partial / "traces").glob("*.json"))]
+    assert len(sizes) > 3
+    cap = head + sizes[0] + sizes[1] + slack  # Partial is written first
+    monkeypatch.setattr(defaults, "CAP_DATASET_BYTES", cap)
+    seen = _written_at_cleanup(monkeypatch)
+
+    out = tmp_path / "out"
+    with pytest.raises(GenerationRefused,
+                       match=f"partial dataset would be over the cap of {cap} bytes with {refused}"):
+        generate(root, seed_file(tmp_path), out, continue_over_cap=True)
+    partial_written = {n: size for n, size in seen.items() if n.startswith("partial/")}
+    assert sum(partial_written.values()) <= cap
+    assert f"partial/{refused}" not in partial_written
+    assert not [n for n in seen if n.startswith(("noisy/", "action-only/", "online/"))]
+    assert not out.exists() and not list(tmp_path.glob(".out.*"))
+
+
+def test_a_shell_over_the_cap_is_not_written(tmp_path, monkeypatch):
+    monkeypatch.setattr(defaults, "CAP_DATASET_BYTES", 10)
+    seen = _written_at_cleanup(monkeypatch)
+    with pytest.raises(GenerationRefused,
+                       match="partial dataset would be over the cap of 10 bytes with domain.pddl"):
+        generate(build(tmp_path / "d", RECIPE), seed_file(tmp_path), tmp_path / "out",
+                 continue_over_cap=True)
+    assert not [n for n in seen if n.startswith("partial/")]
+
+
+def test_a_dataset_json_over_the_cap_is_not_written(tmp_path, monkeypatch):
+    root = build(tmp_path / "d", RECIPE)
+    full = tmp_path / "full"
+    assert generate(root, seed_file(tmp_path), full) == []
+    shell_size = (full / "partial" / "domain.pddl").stat().st_size
+    monkeypatch.setattr(defaults, "CAP_DATASET_BYTES", shell_size)  # the shell fits exactly
+    seen = _written_at_cleanup(monkeypatch)
+    with pytest.raises(GenerationRefused, match=f"partial dataset would be over the cap of "
+                                                f"{shell_size} bytes with dataset.json"):
+        generate(root, seed_file(tmp_path), tmp_path / "out", continue_over_cap=True)
+    assert [n for n in seen if n.startswith("partial/")] == ["partial/domain.pddl"]
+
+
+def test_an_online_dataset_over_the_cap_is_not_written(tmp_path, monkeypatch):
+    root = build(tmp_path / "d", recipe(online_problems=["p-a", "p-b"], sub_tracks=["online"]))
+    monkeypatch.setattr(defaults, "CAP_DATASET_BYTES", 10)
+    seen = _written_at_cleanup(monkeypatch)
+    with pytest.raises(GenerationRefused,
+                       match="online dataset would be over the cap of 10 bytes with domain.pddl"):
+        generate(root, seed_file(tmp_path), tmp_path / "out", continue_over_cap=True)
+    assert not [n for n in seen if n.startswith("online/")]
+
+
 def test_cli_over_cap_estimate_is_advisory(tmp_path, monkeypatch, capsys):
     from ipc_dlt.cli import main
 

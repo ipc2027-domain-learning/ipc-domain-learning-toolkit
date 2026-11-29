@@ -130,7 +130,7 @@ Build an image from a recipe. `build` checks the recipe, then runs Apptainer fro
 ipc-dlt build examples/null-entry/Apptainer.null.partial -o null.partial.sif
 ```
 
-Contest builds have internet access, so a recipe can download its dependencies while building. Include them in the image for use during the run. The time and storage available for builds will be announced separately.
+Contest builds have internet access, so a recipe can download its dependencies while building. Include them in the image for use during the run. The organizers will inspect recipes to check that builds do not use code added or changed after the feature stop. The time and storage available for builds will be announced separately.
 
 Run it exactly as the competition will, on a generated bundle's sub-track (a practice bundle is one). The run directory must be empty or new:
 
@@ -190,7 +190,7 @@ ipc-dlt regenerate --check out/ my-domain/ seed.json
 ```
 A domain directory holds the reference `domain.pddl`, `problems/` (the problems the dataset and Online walks start from), `heldout/` and `recipe.json`; `practice/` has five examples. Every object the dataset and Online problems use is a constant of the reference domain, so they declare no `:objects`. Held-out problems may declare new objects, but not the reference's constants.
 
-If a dataset is estimated to exceed 256 MiB, `generate` warns and continues without asking. The limit applies separately to each written dataset. If any dataset exceeds it, generation refuses the bundle. With `--plan`, the command writes no bundle and exits with status 1 if the estimate exceeds the limit.
+If a dataset is estimated to exceed 256 MiB, `generate` warns and continues without asking. The limit applies separately to the sum of file sizes in each dataset. Before writing each file, including the shell, metadata and any traces, `generate` checks whether its encoded size would take the dataset over the limit. If so, that file is not written: generation stops, removes its temporary output and refuses the bundle. A total exactly at the limit is allowed, and a final check covers every dataset before the bundle is accepted. The cap counts file bytes; total disk use also includes filesystem overhead, other datasets and copied Online and held-out problems. Traces are still serialized in memory before checking. With `--plan`, the command writes no bundle and exits with status 1 if the estimate exceeds the limit.
 
 Generation is byte-reproducible from the same domain directory and seed.
 
