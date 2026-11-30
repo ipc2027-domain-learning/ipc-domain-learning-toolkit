@@ -1,6 +1,6 @@
 """Trace files: macq's trace file format plus the competition rules.
 
-The format is macq 0.4.0's (``format_version`` 1), read by
+The format is macq's (``format_version`` 1), read by
 ``macq.io.read_trace`` against the shell; macq's own errors become
 ``trace-format`` violations. On top of it, the competition requires:
 
