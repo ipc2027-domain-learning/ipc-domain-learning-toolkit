@@ -70,7 +70,7 @@ class Plan:
             if s.over_cap
         ]
         lines.append(
-            "lower traces_per_problem, max_trace_length or hide_rate, "
+            "lower traces_per_problem or max_trace_length, "
             "or use fewer constants"
         )
         return "\n".join(lines)

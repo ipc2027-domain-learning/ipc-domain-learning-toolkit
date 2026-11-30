@@ -40,7 +40,10 @@ from macq.observation import (
     NoisyObservation,
     PartialObservation,
 )
-from macq.io import write_trace
+# macq 0.4.0 (pinned in pyproject.toml) writes a trace file as exactly this text.
+# Building it here lets a trace's size be checked before the file is written; the
+# bytes are those write_trace would write (regenerate --check compares them).
+from macq.io.trace_file import _dumps as _trace_text
 
 from .. import canonical_json
 from ..atoms import atom_set
@@ -260,14 +263,37 @@ def _hashes(root: Path, files: list[Path]) -> dict[str, str]:
     return {p.relative_to(root).as_posix(): _sha256(p) for p in sorted(files)}
 
 
+def _write_within_cap(
+    directory: Path, name: str, text: str, written: int, sub_track: str
+) -> int:
+    """Write ``text`` to ``directory / name`` unless it would take the dataset past
+    the size cap; return the dataset's new total.
+
+    Each file is measured before it is written, so no dataset ever has more than
+    ``defaults.CAP_DATASET_BYTES`` written. A file that would pass the cap is not
+    written: ``GenerationRefused`` stops generation, and ``generate()`` removes the
+    temporary output.
+    """
+    data = text.encode("utf-8")
+    total = written + len(data)
+    if total > defaults.CAP_DATASET_BYTES:
+        raise GenerationRefused(
+            f"the {sub_track} dataset would be over the cap of "
+            f"{defaults.CAP_DATASET_BYTES} bytes with {name} ({total} bytes); "
+            "generation stopped and kept nothing"
+        )
+    (directory / name).write_bytes(data)
+    return total
+
+
 def _write_dataset(
     domain_dir: DomainDir, walks: Walks, assignment: Assignment, sub_track: str,
     directory: Path, flip_target: int | None,
 ) -> None:
     recipe = domain_dir.recipe
     (directory / "traces").mkdir(parents=True)
-    (directory / "domain.pddl").write_text(
-        shell(domain_dir.domain_file, sub_track), encoding="utf-8", newline="\n"
+    written = _write_within_cap(
+        directory, "domain.pddl", shell(domain_dir.domain_file, sub_track), 0, sub_track
     )
     values: dict[str, Any] = {
         "format_version": 1,
@@ -279,15 +305,17 @@ def _write_dataset(
         "flip_target": flip_target,
         "max_trace_length": recipe.max_trace_length,
     }
-    canonical_json.write(
-        directory / "dataset.json", {k: values[k] for k in keys_for(sub_track)}
+    written = _write_within_cap(
+        directory, "dataset.json",
+        canonical_json.dumps({k: values[k] for k in keys_for(sub_track)}),
+        written, sub_track,
     )
     observe = OBSERVERS[sub_track]
     for number, walk in enumerate(assignment.order):
-        write_trace(
-            directory / "traces" / f"{number:04d}.json",
-            observe(domain_dir, walk),
-            problem=assignment.ids[walk.stem],
+        written = _write_within_cap(
+            directory, f"traces/{number:04d}.json",
+            _trace_text(observe(domain_dir, walk), assignment.ids[walk.stem]),
+            written, sub_track,
         )
 
 
@@ -296,16 +324,18 @@ def _write_online(domain_dir: DomainDir, ids: dict[str, str], directory: Path,
     """``online/`` (shell and ``dataset.json``) and ``online-problems/``."""
     directory.mkdir(parents=True)
     problems.mkdir(parents=True)
-    (directory / "domain.pddl").write_text(
-        shell(domain_dir.domain_file, ONLINE), encoding="utf-8", newline="\n"
+    written = _write_within_cap(
+        directory, "domain.pddl", shell(domain_dir.domain_file, ONLINE), 0, ONLINE
     )
     values: dict[str, Any] = {
         "format_version": 1,
         "sub_track": ONLINE,
         "problems": sorted(ids.values()),
     }
-    canonical_json.write(
-        directory / "dataset.json", {k: values[k] for k in keys_for(ONLINE)}
+    _write_within_cap(
+        directory, "dataset.json",
+        canonical_json.dumps({k: values[k] for k in keys_for(ONLINE)}),
+        written, ONLINE,
     )
     for stem, pid in ids.items():
         shutil.copyfile(domain_dir.problem_file(stem), problems / f"{pid}.pddl")
@@ -430,7 +460,11 @@ def _verify(domain_dir: DomainDir, tmp: Path) -> list[Violation]:
 
 
 def _check_byte_cap(domain_dir: DomainDir, tmp: Path) -> None:
-    """The hard cap on each dataset directory (whatever the estimate said)."""
+    """The hard cap on each dataset directory (whatever the estimate said).
+
+    Each file was already measured before it was written (``_write_within_cap``);
+    this checks every dataset once more as written.
+    """
     for sub_track in domain_dir.recipe.sub_tracks:
         size = sum(p.stat().st_size for p in (tmp / sub_track).rglob("*") if p.is_file())
         if size > defaults.CAP_DATASET_BYTES:
@@ -448,24 +482,6 @@ def _refuse_if_occupied(out_dir: Path) -> None:
         raise GenerationRefused(f"{out_dir} exists and is not an empty directory")
 
 
-def _interactive() -> bool:
-    return sys.stdin.isatty() and sys.stdout.isatty()
-
-
-def _confirm_over_cap(domain_dir: DomainDir, continue_over_cap: bool) -> None:
-    """Stop, or ask in a terminal, when an estimate exceeds a cap."""
-    estimate = plan_checked(domain_dir)
-    if not estimate.over_cap or continue_over_cap:
-        return
-    if _interactive():
-        print(estimate.warning(), file=sys.stderr)
-        if input("Continue anyway? [y/N] ").strip().lower() in ("y", "yes"):
-            return
-    raise GenerationRefused(
-        estimate.warning() + "\n(pass continue_over_cap / --continue-over-cap to go on)"
-    )
-
-
 def generate(
     domain_dir: str | PathLike,
     seed_file: str | PathLike,
@@ -474,9 +490,11 @@ def generate(
 ) -> list[Violation]:
     """Write the bundle to ``out_dir``; return the violations (none on success).
 
-    Raises ``GenerationRefused`` for a non-empty ``out_dir``, an estimate over a cap
-    (unless ``continue_over_cap``, or the user agrees in a terminal), an oversized
-    output and options not supported yet. On any failure nothing is left at ``out_dir``.
+    An over-cap estimate prints a warning to stderr; ``continue_over_cap``
+    silences it. Each dataset is held to the cap as it is written: a file that
+    would take it past the cap is not written, and generation stops. That and an
+    occupied output directory raise ``GenerationRefused``. Only a verified bundle
+    is moved to ``out_dir``.
     """
     out = Path(out_dir)
     checked, violations = read_domain_dir(domain_dir)
@@ -485,7 +503,10 @@ def generate(
     if violations or checked is None or seed is None:
         return violations
     _refuse_if_occupied(out)
-    _confirm_over_cap(checked, continue_over_cap)
+    if not continue_over_cap:
+        estimate = plan_checked(checked)
+        if estimate.over_cap:
+            print(estimate.warning(), file=sys.stderr)
     walks = _walk(checked, seed)
     pool_size = len(atom_set(read_domain(checked.domain_file)))
     checked, flip_target, violations = _resolve_flip_rate(checked, walks, pool_size)

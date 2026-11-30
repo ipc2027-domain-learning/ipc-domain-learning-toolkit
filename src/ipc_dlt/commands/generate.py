@@ -21,7 +21,7 @@ def _arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--continue-over-cap",
         action="store_true",
-        help="go on when an estimate exceeds a cap, without asking",
+        help="suppress the size estimate warning (the written size limit still applies)",
     )
 
 
