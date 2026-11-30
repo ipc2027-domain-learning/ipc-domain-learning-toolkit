@@ -40,10 +40,8 @@ from macq.observation import (
     NoisyObservation,
     PartialObservation,
 )
-# macq 0.4.0 (pinned in pyproject.toml) writes a trace file as exactly this text.
-# Building it here lets a trace's size be checked before the file is written; the
-# bytes are those write_trace would write (regenerate --check compares them).
-from macq.io.trace_file import _dumps as _trace_text
+# A trace file's text, so its size can be checked before it is written.
+from macq.io import dumps_trace
 
 from .. import canonical_json
 from ..atoms import atom_set
@@ -314,7 +312,7 @@ def _write_dataset(
     for number, walk in enumerate(assignment.order):
         written = _write_within_cap(
             directory, f"traces/{number:04d}.json",
-            _trace_text(observe(domain_dir, walk), assignment.ids[walk.stem]),
+            dumps_trace(observe(domain_dir, walk), assignment.ids[walk.stem]),
             written, sub_track,
         )
 
